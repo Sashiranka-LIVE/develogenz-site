@@ -749,7 +749,7 @@ const phoneQ = matchMedia('(max-width: 759px)');
 /* ---------- Meet the team: a native swipe carousel; name, role, View Work and dots follow the card that settles in the middle ---------- */
 const tm = document.getElementById('tm'), tmDots = document.getElementById('tmDots'), tmInfo = document.getElementById('tmInfo'), tmGo = document.getElementById('tmGo');
 tm.innerHTML = ICONS.map(([k, n, r, bg], i) =>
-  `<figure class="tc" role="group" aria-roledescription="slide" aria-label="${i + 1} of ${ICONS.length}: ${esc(n)}"><div class="pl" style="background-image:url(img/bg-${bg}.webp)"></div><div class="who"><img src="img/p-${k}.webp" alt="${esc(n)}" width="912" height="900" loading="lazy" decoding="async"></div></figure>`).join('');
+  `<figure class="tc" role="group" aria-roledescription="slide" aria-label="${i + 1} of ${ICONS.length}: ${esc(n)}"><div class="pl" style="background-image:url(img/bg-${bg}.webp)"></div><div class="who"><img src="img/p-${k}.webp?v=2" alt="${esc(n)}" width="912" height="900" loading="lazy" decoding="async"></div></figure>`).join('');
 tmDots.innerHTML = ICONS.map(([, n], i) => `<button type="button" aria-label="Show ${esc(n)}" data-i="${i}"></button>`).join('');
 const tcs = [...tm.children], tdots = [...tmDots.children];
 let tmAct = -1, tmT = 0;
