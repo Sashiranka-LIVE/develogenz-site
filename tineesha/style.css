@@ -189,7 +189,7 @@ footer img{width:128px}
   .lede p{font-size:15px}
   .no3d .front{padding-top:78px}
   .front .end{background:var(--paper)}
-  .no3d .still{--v:min(112vw,68svh);width:var(--v);max-width:none;height:auto;top:calc(100svh - var(--v)*.95 - 84px);right:calc(50vw - var(--v)/2)}
+  .no3d .still{--v:min(112vw,68svh);width:var(--v);max-width:none;height:auto;top:calc(100svh - var(--v)*.95 - 46px);right:calc(50vw - var(--v)/2)}
 }
 @media(prefers-reduced-motion:reduce){.sign img{transition:none}html{scroll-behavior:auto}}
 
