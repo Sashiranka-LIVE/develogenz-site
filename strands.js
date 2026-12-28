@@ -1,6 +1,6 @@
 // The brain and its strands, ported from sashiranka.me (src/strands): the brain's own strands come alive in the hero,
 // and a bundle of engraved cords leaves the brain's stem and runs down the page, sending one thin strand to every
-// title. Messengers (the dots) cross the last gap to each title's full stop.
+// title. Each title's wire runs into its full stop.
 
 /* ---------- gl ---------- */
 const phone = () => matchMedia('(pointer: coarse)').matches || innerWidth <= 900;
@@ -81,7 +81,8 @@ function centre(L) {
       { x: 0.62 * W, y: L.art.y + ART.h * L.art.k + 0.15 * W, w: 0.045 * W }, { x: 0.9 * W, y: L.art.y + ART.h * L.art.k + 0.24 * W, w: 0.035 * W }, { x: 0.975 * W, y: L.art.y + ART.h * L.art.k + 0.4 * W, w: 0.025 * W }, { x: 0.975 * W, y: hb - 0.05 * W, w: 0.025 * W });
     for (const id of TITLES) {
       const e = L.ends[id], sec = L[id];
-      out.push(row(0.62, e, -0.2, 0.08), row(0.95, e, -0.06, 0.04), row(0.978, e, 0.12, 0.022), { x: 0.978 * W, y: sec.y + sec.h - 0.1 * W, w: 0.022 * W });
+      // an open S at each title, not a hairpin: the cable leaves the section above early and the bundle narrows at the bend
+      out.push(row(0.63, e, -0.2, 0.05), row(0.95, e, -0.05, 0.032), row(0.978, e, 0.14, 0.022), { x: 0.978 * W, y: Math.max(e.y + 0.3 * W, sec.y + sec.h - 0.34 * W), w: 0.022 * W });
     }
     out.push({ x: 0.9 * W, y: L.foot - 0.3 * W, w: 0.04 * W }, { x: 0.78 * W, y: L.foot - 0.14 * W, w: 0.07 * W });
     return out;
@@ -165,19 +166,38 @@ function plan(L) {
     strands.push({ pts: finer(body, (p) => last - p.s < 8 * r).map((p) => ({ ...p, r: p.r * knob(last - p.s, r), sway: p.sway * Math.min(1, (last - p.s) / (200 * u)) })), r, kin: KIN[i], id: i });
   }
   // the strand to each title
-  const HOST = [4, 0, n > 7 ? 7 : 4, 2, 3], HUE = [ORANGE, BLUE, ORANGE, BLUE, ORANGE];
+  // each title gets the strand whose colour matches its full stop: blue, orange, white (bone), blue, orange
+  const HUE = [BLUE, ORANGE, BONE, BLUE, ORANGE], HOST = [0, 1, 3, 2, 4];
+  const wires = [];
   Object.entries(L.ends).forEach(([name, end], k) => {
-    const host = strands[HOST[k % 5]], goal = { x: end.x + end.r + (L.mobile ? 18 : 28 * u), y: end.y };
-    const near = mid.reduce((b, p, i) => { const d = Math.hypot(p.x - goal.x, (p.y - goal.y) * 1.2) + (p.y > goal.y + 30 * u ? 400 : 0) + (p.x < goal.x + 50 * u ? 400 : 0); return d < b.d ? { d, i } : b; }, { d: 1e9, i: 0 }).i;
-    const i0 = host.pts.findIndex((p) => p.s >= mid[Math.max(0, near - (L.mobile ? 8 : 14))].s), a = host.pts[i0 - 14], b = host.pts[i0];
-    if (!a || !b) { console.warn('no strand for', name, i0); return; }
-    const dx = goal.x - b.x, rr = (L.mobile ? 1.5 : 2.3) * Math.max(1, u); // a fine thread, not a cord
-    const lead = host.pts.slice(Math.max(0, i0 - 26), i0).map((p) => ({ x: p.x, y: p.y, w: 0 }));
-    const line = [...lead.filter((_, i) => i % 5 === 0), { x: b.x, y: b.y, w: 0 }, { x: b.x + dx * 0.24, y: goal.y + (b.y - goal.y) * 0.3 + 4 * u, w: 0 }, { x: b.x + dx * 0.6, y: goal.y + 16 * u, w: 0 }, { x: goal.x, y: goal.y, w: 0 }];
-    const s0 = host.pts[Math.max(0, i0 - 26)].s, pts = measure(curve(line, 5), s0), last = pts.at(-1).s;
-    strands.push({ pts: finer(pts, (p) => last - p.s < 8 * rr).map((p) => ({ ...p, r: rr * knob(last - p.s, rr, 1.5) * Math.min(1, 0.25 + (p.s - s0) / (110 * u)), sway: 0.6 * Math.min(1, (last - p.s) / (160 * u), (p.s - s0) / (200 * u)) })), kin: HUE[k % 5], r: rr, id: 40 + k, title: name });
-    gaps.push({ from: goal, to: { x: end.x, y: end.y }, r: rr * 1.4, s: last, kin: HUE[k % 5], count: L.mobile ? 3 : 4, title: name });
+    // one clean wire peels off its own colour in the cable and runs in a single calm curve into the title's full stop;
+    // it ends just under the dot's right half (the dot is drawn on top), so the two read as connected
+    const host = strands[HOST[k % 5]], goal = { x: end.x + end.r * 0.3, y: end.y + end.r * 0.15 };
+    const lift = L.mobile ? 0.2 * L.W : 130 * u, side = L.mobile ? 0.01 * L.W : 60 * u, slack = L.mobile ? 0.12 * L.W : 0;
+    // peel off from its own colour where the cable passes closest above and to the right of the full stop
+    const T = { x: goal.x + side, y: goal.y - lift };
+    let i0 = -1, bd = 1e9;
+    host.pts.forEach((p, i) => {
+      if (i < 12 || i > host.pts.length - 8 || p.y > goal.y - lift * 0.2 || p.y < goal.y - lift * 2.2 || p.x < goal.x - slack) return;
+      const d = Math.abs(p.x - T.x) + Math.abs(p.y - T.y) * 0.6; // the cable's nearest bend, just above the title
+      if (d < bd) { bd = d; i0 = i; }
+    });
+    if (i0 < 0) { console.warn('no strand for', name); return; }
+    const b = host.pts[i0], a = host.pts[i0 - 6], c = host.pts[Math.min(host.pts.length - 1, i0 + 6)];
+    let tx = c.x - a.x, ty = c.y - a.y, tl = Math.hypot(tx, ty) || 1; tx = tx / tl; ty = ty / tl + 1.1; tl = Math.hypot(tx, ty) || 1; tx /= tl; ty /= tl; // the cable's way, turned towards the title
+    const dx = goal.x - b.x, dy = goal.y - b.y, D = Math.hypot(dx, dy);
+    // a calm S: leave along the cable, then come down into the full stop from just above and to its right
+    const P = [b, { x: b.x + tx * D * 0.38, y: b.y + ty * D * 0.38 }, { x: goal.x + D * 0.16, y: goal.y - D * 0.36 }, goal];
+    const n = Math.max(12, Math.ceil(D / 4)), arc = [];
+    for (let j = 1; j <= n; j++) { const t = j / n, m = 1 - t; arc.push({ x: m * m * m * P[0].x + 3 * m * m * t * P[1].x + 3 * m * t * t * P[2].x + t * t * t * P[3].x, y: m * m * m * P[0].y + 3 * m * m * t * P[1].y + 3 * m * t * t * P[2].y + t * t * t * P[3].y }); }
+    // no copied stretch of the cable: the wire starts at its strand, under the bundle, and comes out from beneath it
+    const s0 = b.s, pts = measure([{ x: b.x, y: b.y }, ...arc], s0), last = pts.at(-1).s;
+    const rr = (L.mobile ? 1.9 : 2.8) * Math.max(1, u); // a round wire, clearly thinner than the full stop
+    wires.push({ pts: finer(pts, (p) => last - p.s < 8 * rr).map((p) => ({ ...p, r: rr * knob(last - p.s, rr, 1.15) * Math.min(1, 0.55 + (p.s - s0) / (60 * u)), sway: 0.35 * Math.min(1, (last - p.s) / (220 * u), Math.max(0, p.s - s0 - 30 * u) / (160 * u)) })), kin: HUE[k % 5], r: rr, id: 40 + k, title: name });
+    // no messenger dots any more; the entry only tells the page when the wire has reached its title
+    gaps.push({ from: goal, to: { x: end.x, y: end.y }, r: rr, s: last, kin: HUE[k % 5], count: 0, title: name });
   });
+  strands.unshift(...wires); // drawn first, so each wire's start sits under the cable, with no knot where it leaves
   let low = -1e9; const reach = mid.map((p) => ({ s: p.s, y: (low = Math.max(low, p.y)) }));
   return { strands, gaps, total, reach, unit: u };
 }
