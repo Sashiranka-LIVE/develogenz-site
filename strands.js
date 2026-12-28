@@ -77,7 +77,7 @@ function centre(L) {
   const hb = L.hero.y + L.hero.h, out = [];
   if (L.mobile) {
     // straight down out of the stem, then right underneath the service names, never across them
-    out.push(at(632, 735, 6), at(646, 800, 30), at(666, 878, 42), at(700, 950, 32), { x: L.art.x + 760 * L.art.k, y: L.art.y + ART.h * L.art.k + 0.09 * W, w: 0.05 * W },
+    out.push(at(640, 770, 6), at(657, 813, 24), at(677, 907, 34), at(704, 975, 34), { x: L.art.x + 760 * L.art.k, y: L.art.y + ART.h * L.art.k + 0.09 * W, w: 0.05 * W },
       { x: 0.62 * W, y: L.art.y + ART.h * L.art.k + 0.15 * W, w: 0.045 * W }, { x: 0.9 * W, y: L.art.y + ART.h * L.art.k + 0.24 * W, w: 0.035 * W }, { x: 0.975 * W, y: L.art.y + ART.h * L.art.k + 0.4 * W, w: 0.025 * W }, { x: 0.975 * W, y: hb - 0.05 * W, w: 0.025 * W });
     for (const id of TITLES) {
       const e = L.ends[id], sec = L[id];
@@ -86,7 +86,7 @@ function centre(L) {
     out.push({ x: 0.9 * W, y: L.foot - 0.3 * W, w: 0.04 * W }, { x: 0.78 * W, y: L.foot - 0.14 * W, w: 0.07 * W });
     return out;
   }
-  out.push(at(632, 735, 6), at(646, 800, 30), at(666, 878, 42), at(700, 950, 32), { x: L.art.x + 760 * L.art.k, y: L.hero.y + L.hero.h * 0.8, w: 0.035 * W }, { x: 0.9 * W, y: hb - 0.01 * W, w: 0.045 * W });
+  out.push(at(640, 770, 6), at(657, 813, 24), at(677, 907, 34), at(704, 975, 34), { x: L.art.x + 760 * L.art.k, y: L.hero.y + L.hero.h * 0.8, w: 0.035 * W }, { x: 0.9 * W, y: hb - 0.01 * W, w: 0.045 * W });
   for (const id of TITLES) {
     const e = L.ends[id], sec = L[id];
     out.push(row(Math.max(0.62, (e.x + 220) / W), e, -0.04, 0.05), row(0.93, e, 0.01, 0.03), p(0.952, sec, 0.5, 0.02), { x: 0.952 * W, y: sec.y + sec.h - 0.03 * W, w: 0.024 * W });
@@ -107,20 +107,57 @@ function finer(pts, keep, by = 6) {
   return pts.flatMap((p, i) => { const q = pts[i + 1]; if (!q || !keep(p)) return [p]; return Array.from({ length: by }, (_, k) => { const o = {}; for (const f in p) o[f] = p[f] + ((q[f] - p[f]) * k) / by; return o; }); });
 }
 
+/* The artwork's stem, measured off brain.webp (1000 px wide): the middle [x] and width [w] of its four strands, row by
+   row. brain-live.webp fades its stem out from y = 736 to 784, so each cord starts inside the stem strand of its own
+   colour, still hidden by solid artwork, and follows it exactly through the fade and past the tip. Only then does it
+   widen into the bundle. These points are never smoothed: smoothing is what used to pull the cords off the stem. */
+const STEM_Y = [712, 724, 748, 772, 808];
+const STEM = [
+  { kin: BLUE, x: [539, 548, 560, 568, 582], w: [22, 21, 17, 15, 16] },
+  { kin: ORANGE, x: [571, 576, 579, 583, 596], w: [20, 19, 18, 18, 19] },
+  { kin: BONE, x: [593, 597, 602, 606, 617], w: [21, 22, 26, 27, 26] },
+  { kin: BLUE, x: [614, 617, 616, 618, 630], w: [12, 11, 9, 9, 10] },
+];
+/** The places in the stem for `n` cords of one colour, left to right: [stem strand, where across it, share of it]. */
+function berths(kin, n) {
+  const own = STEM.filter((q) => q.kin === kin), out = [];
+  own.forEach((q, i) => { const m = i === own.length - 1 && i ? 1 : n - (own.length - 1); for (let j = 0; j < m; j++) out.push([q, (j + 0.5) / m - 0.5, 1 / m]); });
+  return out;
+}
+/** Swap the start of a cord for its stem strand, joined to the rest of the cord in one smooth sweep. */
+function stemStart(L, pts, j, [q, across, share]) {
+  const k = (L.art.k * ART.w) / 1000, line = curve(STEM_Y.map((y, i) => ({ x: L.art.x + (q.x[i] + across * q.w[i] * 0.82) * k, y: L.art.y + y * k, w: Math.max(0.6, q.w[i] * share * 0.62 * k) })), 2);
+  const a = line.at(-1), a0 = line.at(-4), b = pts[j], b1 = pts[Math.min(pts.length - 1, j + 3)], unit = (p, o) => { const l = Math.hypot(o.x - p.x, o.y - p.y) || 1; return { x: (o.x - p.x) / l, y: (o.y - p.y) / l }; };
+  const ta = unit(a0, a), tb = unit(b, b1), d = Math.hypot(b.x - a.x, b.y - a.y), n = Math.max(12, Math.ceil(d / 4)), tip = line.length - 1;
+  for (let i = 1; i < n; i++) {
+    const t = i / n, t2 = t * t, t3 = t2 * t, h1 = 2 * t3 - 3 * t2 + 1, h2 = t3 - 2 * t2 + t, h3 = 3 * t2 - 2 * t3, h4 = t3 - t2;
+    line.push({ x: h1 * a.x + h2 * d * ta.x + h3 * b.x + h4 * d * tb.x, y: h1 * a.y + h2 * d * ta.y + h3 * b.y + h4 * d * tb.y, w: a.w + (b.r - a.w) * h3, out: h3 });
+  }
+  const m = measure(line), all = m.at(-1).s;
+  return measure([...m.map((p, i) => ({ ...p, at: (p.s / all) * b.at, r: p.w, sway: i <= tip ? 0 : p.out * b.sway })), ...pts.slice(j)]).map((p) => ({ ...p, s: p.at }));
+}
+
 function plan(L) {
   const u = L.mobile ? L.W / 700 : L.W / 1440, mid = bend(measure(soften(curve(centre(L), L.mobile ? 6 : 9), L.mobile ? 7 : 14))), strands = [], gaps = [];
   const n = L.mobile ? 5 : 8, total = mid.at(-1).s;
+  // where the cords leave the stem's own course and become the bundle
+  const tipY = L.art.y + (808 * L.art.k * ART.w) / 1000, join = mid.find((p) => p.y > tipY).s + (L.mobile ? 150 : 210) * u, cords = [];
   for (let i = 0; i < n; i++) {
     const a = noise(i) * 6.28, f1 = 0.0026 + 0.0016 * noise(i + 20), f2 = 0.0062 + 0.003 * noise(i + 40), lane = (i / (n - 1) - 0.5) * 1.15, r = (L.mobile ? 7.5 : 11) * u * (0.8 + 0.85 * noise(i + 60));
     const pts = measure(soften(mid.map((p) => {
       const s = p.s / u, free = p.w * (0.62 * Math.sin(s * f1 + a) + 0.2 * Math.sin(s * f2 + a * 2) + lane * 0.5);
       const o = free * p.k > 0 ? Math.sign(free) * Math.min(Math.abs(free), 0.62 / Math.max(1e-6, Math.abs(p.k))) : free;
       return { x: p.x + p.nx * o, y: p.y + p.ny * o, at: p.s };
-    }), L.mobile ? 8 : 15, 4)).map((p) => ({ ...p, s: p.at, r: r * Math.min(1, 0.35 + p.at / (120 * u)), sway: Math.min(1, p.at / (260 * u)) })); // they start thin, deep inside the brain
+    }), L.mobile ? 8 : 15, 4)).map((p) => ({ ...p, s: p.at, r, sway: Math.min(1, p.at / (260 * u)) })), j = pts.findIndex((p) => p.at >= join), m = mid[j];
+    cords.push({ i, r, pts, j, kin: KIN[i], side: (pts[j].x - m.x) * m.nx + (pts[j].y - m.y) * m.ny });
+  }
+  // cords of one colour take their places in the stem in the order they lie in the bundle, so they cross as little as possible
+  for (const kin of [BLUE, ORANGE, BONE]) { const own = cords.filter((c) => c.kin === kin).sort((a, b) => b.side - a.side), to = berths(kin, own.length); own.forEach((c, q) => { c.pts = stemStart(L, c.pts, c.j, to[q]); }); }
+  for (const { i, r, pts } of cords) {
     // each strand stops a little before or after the others and closes in a round end, like the title strands
     const stop = total - (L.mobile ? 30 : 50) * u - noise(i + 80) * (L.mobile ? 110 : 190) * u, body = pts.filter((p) => p.s < stop);
     const last = body.at(-1).s;
-    strands.push({ pts: finer(body, (p) => last - p.s < 8 * r).map((p) => ({ ...p, r: r * knob(last - p.s, r), sway: p.sway * Math.min(1, (last - p.s) / (200 * u)) })), r, kin: KIN[i], id: i });
+    strands.push({ pts: finer(body, (p) => last - p.s < 8 * r).map((p) => ({ ...p, r: p.r * knob(last - p.s, r), sway: p.sway * Math.min(1, (last - p.s) / (200 * u)) })), r, kin: KIN[i], id: i });
   }
   // the strand to each title
   const HOST = [4, 0, n > 7 ? 7 : 4, 2, 3], HUE = [ORANGE, BLUE, ORANGE, BLUE, ORANGE];
@@ -174,7 +211,7 @@ ${COLOURS}
 void main(){
   if (vR < 0.3) discard;
   float side = vV / vR, a = abs(side), px = uPx / vR, body = 1.0 - smoothstep(1.0 - px, 1.0 + px * 0.5, a);
-  float shade = exp(-max(0.0, a - 1.0) * vR / (3.2 * uUnit)) * 0.26;
+  float shade = exp(-max(0.0, a - 1.0) * vR / (3.2 * uUnit)) * 0.26 * smoothstep(0.4, 0.95, vR / vBase); // no shadow on the thin stem: the artwork has none
   float v = clamp(side, -1.0, 1.0), round_ = sqrt(max(0.0, 1.0 - v * v)), turn = asin(v) / 3.14159 + 0.5;
   float many = clamp(vBase / (1.55 * uUnit), 3.0, 12.0), s = vS / uUnit;
   float x = turn * many + (n2(vec2(s * 0.006, vId * 7.0)) - 0.5) * 3.0 + (n2(vec2(turn * 3.0, s * 0.013 + vId)) - 0.5) * 0.7;
