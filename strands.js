@@ -137,13 +137,18 @@ function stemStart(L, pts, j, [q, across, share]) {
   return measure([...m.map((p, i) => ({ ...p, at: (p.s / all) * b.at, r: p.w, sway: i <= tip ? 0 : p.out * b.sway })), ...pts.slice(j)]).map((p) => ({ ...p, s: p.at }));
 }
 
+/* The bundle stays only a little wider than the stem it grows out of, all the way down the page. */
+const STEM_W = 61; // the stem's full width at its tip, in brain.webp pixels (1000 wide)
+const SPREAD = 0.5, CORD = 0.125; // how far the cords wander from the middle, and a cord's half-thickness, as shares of the stem's width
+
 function plan(L) {
-  const u = L.mobile ? L.W / 700 : L.W / 1440, mid = bend(measure(soften(curve(centre(L), L.mobile ? 6 : 9), L.mobile ? 7 : 14))), strands = [], gaps = [];
+  const stem = (STEM_W * L.art.k * ART.w) / 1000, slim = (p) => ({ ...p, w: Math.min(p.w, SPREAD * stem) });
+  const u = L.mobile ? L.W / 700 : L.W / 1440, mid = bend(measure(soften(curve(centre(L).map(slim), L.mobile ? 6 : 9), L.mobile ? 7 : 14))), strands = [], gaps = [];
   const n = L.mobile ? 5 : 8, total = mid.at(-1).s;
   // where the cords leave the stem's own course and become the bundle
   const tipY = L.art.y + (808 * L.art.k * ART.w) / 1000, join = mid.find((p) => p.y > tipY).s + (L.mobile ? 150 : 210) * u, cords = [];
   for (let i = 0; i < n; i++) {
-    const a = noise(i) * 6.28, f1 = 0.0026 + 0.0016 * noise(i + 20), f2 = 0.0062 + 0.003 * noise(i + 40), lane = (i / (n - 1) - 0.5) * 1.15, r = (L.mobile ? 7.5 : 11) * u * (0.8 + 0.85 * noise(i + 60));
+    const a = noise(i) * 6.28, f1 = 0.0026 + 0.0016 * noise(i + 20), f2 = 0.0062 + 0.003 * noise(i + 40), lane = (i / (n - 1) - 0.5) * 1.15, r = CORD * stem * (0.8 + 0.85 * noise(i + 60));
     const pts = measure(soften(mid.map((p) => {
       const s = p.s / u, free = p.w * (0.62 * Math.sin(s * f1 + a) + 0.2 * Math.sin(s * f2 + a * 2) + lane * 0.5);
       const o = free * p.k > 0 ? Math.sign(free) * Math.min(Math.abs(free), 0.62 / Math.max(1e-6, Math.abs(p.k))) : free;
