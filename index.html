@@ -438,7 +438,7 @@ html.paged{overflow:hidden}
   <section class="sec" id="connect">
     <h2 class="dt"><span class="mask"><span class="ln">Meet the</span></span><span class="mask"><span class="ln"><em>team</em><span class="end">.</span></span></span></h2>
     <p class="lead">The people who design and build your work.</p>
-    <div class="tm-wrap" id="tmWrap"><div class="tm" id="tm" tabindex="0" role="region" aria-roledescription="carousel" aria-label="Team, swipe or use the arrow keys"></div></div>
+    <div class="tm-wrap" id="tmWrap"><div class="tm" id="tm" data-lenis-prevent-wheel tabindex="0" role="region" aria-roledescription="carousel" aria-label="Team, swipe or use the arrow keys"></div></div>
     <div class="tm-info" id="tmInfo" aria-live="polite"><h3 id="tmName"></h3><p id="tmRole"></p></div>
     <div class="tm-go"><a class="btn" id="tmGo" href="#connect" target="_blank" rel="noopener">View Work</a></div>
     <div class="tm-dots" id="tmDots"></div>
@@ -468,7 +468,7 @@ html.paged{overflow:hidden}
   </div>
 </footer>
 
-<div class="page" id="page" role="dialog" aria-modal="true" aria-label="Details" aria-hidden="true" hidden>
+<div class="page" id="page" role="dialog" aria-modal="true" aria-label="Details" aria-hidden="true" hidden data-lenis-prevent>
   <button class="pclose" id="pageClose" type="button" aria-label="Close"><span></span><span></span></button>
   <div class="pin" id="pageIn"></div>
 </div>
@@ -859,7 +859,7 @@ const CASES = {
     solution: 'A mobile app concept that keeps every customer’s overdue payment in one list, with how late it is, and marks it off when it is paid.',
     features: [['Who owes what', 'Every customer’s overdue amount in one list, with the total at the top.'], ['Days late, at a glance', 'Each payment shows how many days it is overdue.'], ['Reminders, then mark as paid', 'Send reminders to the customers who owe, and mark a payment as paid when it comes in.']],
     stack: ['Mobile app', 'Concept']},
-  nestora: {client: 'Nestora', kind: 'Home appliance store', platform: 'Web', live: ['retail.nestora-21x.pages.dev', 'https://retail.nestora-21x.pages.dev/'],
+  nestora: {client: 'Nestora', kind: 'Home appliance store', platform: 'Web', video: 'nestora', live: ['retail.nestora-21x.pages.dev', 'https://retail.nestora-21x.pages.dev/'],
     title: 'An online store for home appliances, furniture and electronics.',
     problem: 'Nestora needed a store customers could browse and order from on any phone or computer.',
     solution: 'A custom-coded web store with its own admin page, for TVs, kitchen appliances, furniture and more.',
@@ -871,7 +871,7 @@ const CASES = {
     solution: 'A browser-based document studio. One central set of details drives four templates, with editable line items, LKR formatting, editable contract clauses and one-click PDF export.',
     features: [['One set of details', 'Invoice, proposal, agreement and agenda all fill from the same form.'], ['Editable line items', 'Prices in LKR and contract clauses the team can change.'], ['PDF in one click', 'Branded, consistent output without design software.']],
     stack: ['HTML', 'CSS', 'JavaScript', 'jsPDF', 'html2canvas']},
-  certificate: {client: 'Inspire College', kind: 'College', platform: 'Web',
+  certificate: {client: 'Inspire College', kind: 'College', platform: 'Web', video: 'certificate',
     title: 'A live certificate editor for a college.',
     problem: 'Certificates had to be made one at a time in design software.',
     solution: 'Staff type the student name, course and date, see the certificate update on a zoomable workspace, and export it.',
@@ -918,8 +918,7 @@ function openPage(id) {
     pageEl.classList.add('open'); pageEl.setAttribute('aria-hidden', 'false');
     document.documentElement.classList.add('paged'); lenis?.stop(); if (window.DG) window.DG.paused = true;
   }
-  const v = pageIn.querySelector('video');
-  if (v && !reduce) { v.preload = 'auto'; v.play().catch(() => {}); }
+  // videos load only when tapped, so opening a case study stays fast
   document.getElementById('pageClose').focus({preventScroll: true});
   return true;
 }
