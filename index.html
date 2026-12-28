@@ -17,20 +17,17 @@
 <meta property="og:image:alt" content="DEVELOGENZ: Work smart, not hard. A rope brain marked AI.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="claude:search" content="A white business website for a software studio in Colombo, Sri Lanka. A rope brain marked AI sits in the hero, and a thin braided cable runs from it down the page, lighting each section title as you scroll. It lists services, a featured project above a filtered grid of client work, a five-step timeline threaded with a braided cable that draws as you scroll, and a swipe carousel of three team members. Similar to an agency or studio landing page.">
+<script>if(/Mac|iPhone|iPad|iPod/.test(navigator.platform))document.documentElement.classList.add('apple')</script>
 <style>
-@font-face{font-family:'Playfair Display';src:url(fonts/playfair-italic.woff2) format('woff2');font-style:italic;font-weight:400 900;font-display:swap}
-@font-face{font-family:Archivo;src:url(fonts/archivo.woff2) format('woff2');font-weight:100 900;font-stretch:62% 125%;font-display:swap}
-@font-face{font-family:'Inter Tight';src:url(fonts/it900.woff2) format('woff2');font-weight:900;font-display:swap}
-@font-face{font-family:'Inter Tight';src:url(fonts/it800.woff2) format('woff2');font-weight:800;font-display:swap}
-@font-face{font-family:'Inter Tight';src:url(fonts/it400.woff2) format('woff2');font-weight:400;font-display:swap}
-@font-face{font-family:'Inter Tight';src:url(fonts/it500.woff2) format('woff2');font-weight:500;font-display:swap}
-@font-face{font-family:'Inter Tight';src:url(fonts/it600.woff2) format('woff2');font-weight:600;font-display:swap}
-@font-face{font-family:'Inter Tight';src:url(fonts/it700.woff2) format('woff2');font-weight:700;font-display:swap}
+/* SF Pro comes from the visitor's own Apple device (Apple's licence bars hosting it); Inter is the look-alike elsewhere */
+@font-face{font-family:Inter;src:url(fonts/inter.woff2) format('woff2');font-weight:100 900;font-display:swap}
+:root{--sf:Inter,system-ui,sans-serif}
+:root.apple{--sf:-apple-system,BlinkMacSystemFont,Inter,system-ui,sans-serif}
 :root{color-scheme:light;--ink:#101530;--royal:#1e36e8;--ember:#f2651a;--cream:#efe7d6;--slate:#58607a;--line:#e2e5ee;--pad:72px}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:90px;background:#fff}
 html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!important}
-body{margin:0;background:transparent;color:var(--ink);font:16px/1.55 'Inter Tight',Archivo,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+body{margin:0;background:transparent;color:var(--ink);font:16px/1.55 var(--sf);overflow-x:clip;-webkit-font-smoothing:antialiased}
 a{color:inherit}
 img{display:block}
 main,footer{position:relative;z-index:1}
@@ -83,28 +80,28 @@ nav.links a:hover{color:var(--royal)}
 .menu span{display:block;height:2px;background:var(--ink);margin:6px 0;border-radius:2px;transition:transform 200ms var(--e-ui)}
 .sheet{position:fixed;inset:0;z-index:9;background:#fff;display:flex;flex-direction:column;justify-content:center;padding:0 22px;gap:6px;transform:translateY(-100%);transition:transform .5s cubic-bezier(.7,0,.2,1)}
 .sheet.open{transform:none}
-.sheet a{font:900 44px/1.15 'Inter Tight',sans-serif;letter-spacing:-.045em;text-decoration:none;opacity:0;transform:translateY(12px);transition:opacity 300ms var(--e-in),transform 300ms var(--e-in)}
+.sheet a{font:900 44px/1.15 var(--sf);letter-spacing:-.045em;text-decoration:none;opacity:0;transform:translateY(12px);transition:opacity 300ms var(--e-in),transform 300ms var(--e-in)}
 .sheet.open a{opacity:1;transform:none;transition-delay:calc(120ms + var(--i,0)*55ms)}
-.sheet .btn{margin-top:24px;font:600 16px 'Inter Tight',sans-serif;letter-spacing:0}
+.sheet .btn{margin-top:24px;font:600 16px var(--sf);letter-spacing:0}
 
 /* hero */
 .hero{max-width:1440px;margin:0 auto;position:relative}
 .hero svg{display:block;width:100%;height:auto;overflow:visible}
 .hero .ph{display:none}
-.hero text{font-family:Archivo,sans-serif}
+.hero text{font-family:var(--sf)}
 /* the hero's one entrance: the words rise, the dot lands, "not hard." is drawn in outline */
 .hero .rise{animation:rise 1.1s cubic-bezier(.2,.7,.2,1) var(--d,0s) both}
 @keyframes rise{from{opacity:0;transform:translateY(34px)}}
 .hero .pop{transform-box:fill-box;transform-origin:center;animation:pop .7s cubic-bezier(.3,1.6,.4,1) .75s both}
 @keyframes pop{from{transform:scale(0)}}
 .hero .hl{stroke-dasharray:1;stroke-dashoffset:1;animation:draw .9s cubic-bezier(.45,0,.2,1) var(--d,1s) forwards}
-.nothard{fill:none;stroke:#101530;stroke-width:1.15;stroke-linejoin:round;stroke-dasharray:420;stroke-dashoffset:420;animation:draw 2.4s cubic-bezier(.45,0,.2,1) .85s forwards}
+.nothard{fill:#fff;paint-order:stroke;stroke:#101530;stroke-width:2.3;stroke-linejoin:round;stroke-dasharray:420;stroke-dashoffset:420;animation:draw 2.4s cubic-bezier(.45,0,.2,1) .85s forwards}
 @keyframes draw{to{stroke-dashoffset:0}}
 .rw{transition:transform .75s cubic-bezier(.7,0,.2,1),opacity .5s;transform-box:fill-box}
 
 /* sections */
 .sec{max-width:1440px;margin:0 auto;padding:80px var(--pad) 90px;position:relative}
-h2{font:900 76px/1 'Inter Tight',sans-serif;letter-spacing:-.045em;margin:0 0 50px}
+h2{font:900 76px/1 var(--sf);letter-spacing:-.045em;margin:0 0 50px}
 .w{display:inline-block;white-space:nowrap}
 .lead{font-size:19px;color:var(--slate);margin:-28px 0 40px}
 
@@ -168,7 +165,7 @@ h2 .ln{display:inline-block}
 .rk-head{margin:0 110px 26px 0}
 .rk-head .dt{margin:0}
 .rk-tabs{position:relative;display:flex;gap:clamp(22px,4vw,56px);margin-top:22px}
-.rk-tabs button{border:0;background:none;padding:8px 0 13px;min-height:44px;font:600 clamp(17px,1.5vw,20px) 'Inter Tight',sans-serif;color:var(--slate);cursor:pointer;transition:color var(--t-ui) var(--e-ui);-webkit-tap-highlight-color:transparent}
+.rk-tabs button{border:0;background:none;padding:8px 0 13px;min-height:44px;font:600 clamp(17px,1.5vw,20px) var(--sf);color:var(--slate);cursor:pointer;transition:color var(--t-ui) var(--e-ui);-webkit-tap-highlight-color:transparent}
 .rk-tabs button[aria-pressed=true]{color:var(--royal)}
 .rk-bar{position:absolute;left:0;bottom:0;height:3px;width:var(--w,0px);border-radius:3px;background:var(--royal);transform:translateX(var(--x,0px));transition:transform var(--t-ui) var(--e-ui),width var(--t-ui) var(--e-ui);pointer-events:none}
 .wks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-right:110px}
@@ -202,7 +199,7 @@ h2 .ln{display:inline-block}
 .tl .bd svg{width:46%;height:46%;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .tl .tx{padding:28px 0 30px;border-bottom:1px solid var(--rule)}
 .tl li:last-child .tx{border-bottom-color:transparent}
-.tl b{display:block;font:800 clamp(30px,3vw,46px)/1.04 'Inter Tight',sans-serif;letter-spacing:-.045em}
+.tl b{display:block;font:800 clamp(30px,3vw,46px)/1.04 var(--sf);letter-spacing:-.045em}
 .tl p{margin:7px 0 0;font-size:clamp(16px,1.4vw,19px);line-height:1.45;color:var(--slate)}
 .tl .cab{position:absolute;left:0;top:0;z-index:1;overflow:visible;pointer-events:none}
 .js .tl .bd{transform:scale(.94);transition:transform 260ms var(--e-in)}
@@ -223,7 +220,7 @@ h2 .ln{display:inline-block}
 .tc img{position:absolute;bottom:0;left:50%;height:113%;width:auto;max-width:none;transform:translateX(-50%)}
 .tm-info{text-align:center;margin:26px auto 0;padding:0 var(--pad);transition:opacity 180ms var(--e-in),transform 180ms var(--e-in)}
 .tm-info.swap{opacity:0;transform:translateY(5px);transition:none}
-.tm-info h3{margin:0;font:800 clamp(28px,3vw,40px)/1.1 'Inter Tight',sans-serif;letter-spacing:-.04em}
+.tm-info h3{margin:0;font:800 clamp(28px,3vw,40px)/1.1 var(--sf);letter-spacing:-.04em}
 .tm-info p{margin:5px auto 0;max-width:30ch;min-height:2.8em;font-size:clamp(16px,1.5vw,19px);line-height:1.4;color:var(--slate)}
 .tm-go{display:flex;justify-content:center;margin-top:12px}
 .tm-go .btn{height:52px;padding:0 34px;font-size:17px;font-weight:700}
@@ -251,7 +248,7 @@ html.paged{overflow:hidden}
 .pclose{position:fixed;top:22px;right:max(22px,calc((100vw - 1180px)/2 + 10px));z-index:2;width:48px;height:48px;border-radius:50%;border:0;background:var(--ink);cursor:pointer}
 .pclose span{position:absolute;left:50%;top:50%;width:16px;height:2px;margin:-1px 0 0 -8px;background:#fff;transform:rotate(45deg)}.pclose span+span{transform:rotate(-45deg)}
 .pin{max-width:1100px;margin:0 auto;padding:104px var(--pad) 80px;font-size:17px;line-height:1.6;color:var(--ink)}
-.pin h1{font:800 clamp(44px,6vw,80px)/1.02 'Inter Tight',sans-serif;letter-spacing:-.045em;margin:0;max-width:14ch}
+.pin h1{font:800 clamp(44px,6vw,80px)/1.02 var(--sf);letter-spacing:-.045em;margin:0;max-width:14ch}
 .pin h1.case{font-size:clamp(34px,4.4vw,58px);line-height:1.08;max-width:18ch}
 .pin h1 .end{background:var(--c,var(--ember))}
 .pin p{margin:0}
@@ -360,9 +357,9 @@ html.paged{overflow:hidden}
 <div class="loader" id="loader" aria-hidden="true"><div class="lb"><i style="--i:0;--px:0%;--py:0%;--x:-90px;--y:-70px;--r:-14deg"></i><i style="--i:1;--px:50%;--py:0%;--x:0px;--y:-76px;--r:9deg"></i><i style="--i:2;--px:100%;--py:0%;--x:104px;--y:-82px;--r:-6deg"></i><i style="--i:3;--px:0%;--py:50%;--x:-111px;--y:0px;--r:12deg"></i><i style="--i:4;--px:50%;--py:50%;--x:0px;--y:0px;--r:0deg"></i><i style="--i:5;--px:100%;--py:50%;--x:125px;--y:0px;--r:-10deg"></i><i style="--i:6;--px:0%;--py:100%;--x:-132px;--y:106px;--r:7deg"></i><i style="--i:7;--px:50%;--py:100%;--x:0px;--y:112px;--r:-12deg"></i><i style="--i:8;--px:100%;--py:100%;--x:146px;--y:118px;--r:15deg"></i></div><img class="lw" src="brand/develogenz-wordmark.svg" alt="" width="151" height="40"><span class="lbar"></span></div>
 <!-- Tool icons. Simple Icons (CC0), Devicon (MIT), Lobe Icons (MIT); Adobe tiles and Twilio drawn here. Trademarks belong to their owners. -->
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
-  <symbol id="t-illustrator-m" viewBox="0 0 24 24"><rect x="1.8" y="2.4" width="20.4" height="19.2" rx="4.6" fill="none" stroke="currentColor" stroke-width="1.7"/><text x="12" y="16.3" text-anchor="middle" font-family="Inter Tight,Arial,sans-serif" font-weight="800" font-size="10.5" letter-spacing="-.3" fill="currentColor">Ai</text></symbol><symbol id="t-photoshop-m" viewBox="0 0 24 24"><rect x="1.8" y="2.4" width="20.4" height="19.2" rx="4.6" fill="none" stroke="currentColor" stroke-width="1.7"/><text x="12" y="16.3" text-anchor="middle" font-family="Inter Tight,Arial,sans-serif" font-weight="800" font-size="10.5" letter-spacing="-.3" fill="currentColor">Ps</text></symbol><symbol id="t-indesign-m" viewBox="0 0 24 24"><rect x="1.8" y="2.4" width="20.4" height="19.2" rx="4.6" fill="none" stroke="currentColor" stroke-width="1.7"/><text x="12" y="16.3" text-anchor="middle" font-family="Inter Tight,Arial,sans-serif" font-weight="800" font-size="10.5" letter-spacing="-.3" fill="currentColor">Id</text></symbol><symbol id="t-illustrator" viewBox="0 0 24 24"><rect x="1" y="1.6" width="22" height="20.8" rx="4.4" fill="#330000"/><rect x="1.6" y="2.2" width="20.8" height="19.6" rx="3.9" fill="none" stroke="#FF9A00" stroke-opacity=".35" stroke-width=".5"/><text x="12" y="16.3" text-anchor="middle" font-family="Archivo Variable,Arial,sans-serif" font-weight="700" font-size="11" letter-spacing="-.3" fill="#FF9A00">Ai</text></symbol>
-  <symbol id="t-photoshop" viewBox="0 0 24 24"><rect x="1" y="1.6" width="22" height="20.8" rx="4.4" fill="#001E36"/><rect x="1.6" y="2.2" width="20.8" height="19.6" rx="3.9" fill="none" stroke="#31A8FF" stroke-opacity=".35" stroke-width=".5"/><text x="12" y="16.3" text-anchor="middle" font-family="Archivo Variable,Arial,sans-serif" font-weight="700" font-size="11" letter-spacing="-.3" fill="#31A8FF">Ps</text></symbol>
-  <symbol id="t-indesign" viewBox="0 0 24 24"><rect x="1" y="1.6" width="22" height="20.8" rx="4.4" fill="#49021F"/><rect x="1.6" y="2.2" width="20.8" height="19.6" rx="3.9" fill="none" stroke="#FF3366" stroke-opacity=".35" stroke-width=".5"/><text x="12" y="16.3" text-anchor="middle" font-family="Archivo Variable,Arial,sans-serif" font-weight="700" font-size="11" letter-spacing="-.3" fill="#FF3366">Id</text></symbol>
+  <symbol id="t-illustrator-m" viewBox="0 0 24 24"><rect x="1.8" y="2.4" width="20.4" height="19.2" rx="4.6" fill="none" stroke="currentColor" stroke-width="1.7"/><text x="12" y="16.3" text-anchor="middle" style="font-family:var(--sf)" font-weight="800" font-size="10.5" letter-spacing="-.3" fill="currentColor">Ai</text></symbol><symbol id="t-photoshop-m" viewBox="0 0 24 24"><rect x="1.8" y="2.4" width="20.4" height="19.2" rx="4.6" fill="none" stroke="currentColor" stroke-width="1.7"/><text x="12" y="16.3" text-anchor="middle" style="font-family:var(--sf)" font-weight="800" font-size="10.5" letter-spacing="-.3" fill="currentColor">Ps</text></symbol><symbol id="t-indesign-m" viewBox="0 0 24 24"><rect x="1.8" y="2.4" width="20.4" height="19.2" rx="4.6" fill="none" stroke="currentColor" stroke-width="1.7"/><text x="12" y="16.3" text-anchor="middle" style="font-family:var(--sf)" font-weight="800" font-size="10.5" letter-spacing="-.3" fill="currentColor">Id</text></symbol><symbol id="t-illustrator" viewBox="0 0 24 24"><rect x="1" y="1.6" width="22" height="20.8" rx="4.4" fill="#330000"/><rect x="1.6" y="2.2" width="20.8" height="19.6" rx="3.9" fill="none" stroke="#FF9A00" stroke-opacity=".35" stroke-width=".5"/><text x="12" y="16.3" text-anchor="middle" style="font-family:var(--sf)" font-weight="700" font-size="11" letter-spacing="-.3" fill="#FF9A00">Ai</text></symbol>
+  <symbol id="t-photoshop" viewBox="0 0 24 24"><rect x="1" y="1.6" width="22" height="20.8" rx="4.4" fill="#001E36"/><rect x="1.6" y="2.2" width="20.8" height="19.6" rx="3.9" fill="none" stroke="#31A8FF" stroke-opacity=".35" stroke-width=".5"/><text x="12" y="16.3" text-anchor="middle" style="font-family:var(--sf)" font-weight="700" font-size="11" letter-spacing="-.3" fill="#31A8FF">Ps</text></symbol>
+  <symbol id="t-indesign" viewBox="0 0 24 24"><rect x="1" y="1.6" width="22" height="20.8" rx="4.4" fill="#49021F"/><rect x="1.6" y="2.2" width="20.8" height="19.6" rx="3.9" fill="none" stroke="#FF3366" stroke-opacity=".35" stroke-width=".5"/><text x="12" y="16.3" text-anchor="middle" style="font-family:var(--sf)" font-weight="700" font-size="11" letter-spacing="-.3" fill="#FF3366">Id</text></symbol>
   <symbol id="t-figma-color" viewBox="0 0 128 128"><path fill="#0acf83" d="M45.5 129c11.9 0 21.5-9.6 21.5-21.5V86H45.5C33.6 86 24 95.6 24 107.5S33.6 129 45.5 129zm0 0"/><path fill="#a259ff" d="M24 64.5C24 52.6 33.6 43 45.5 43H67v43H45.5C33.6 86 24 76.4 24 64.5zm0 0"/><path fill="#f24e1e" d="M24 21.5C24 9.6 33.6 0 45.5 0H67v43H45.5C33.6 43 24 33.4 24 21.5zm0 0"/><path fill="#ff7262" d="M67 0h21.5C100.4 0 110 9.6 110 21.5S100.4 43 88.5 43H67zm0 0"/><path fill="#1abcfe" d="M110 64.5c0 11.9-9.6 21.5-21.5 21.5S67 76.4 67 64.5 76.6 43 88.5 43 110 52.6 110 64.5zm0 0"/></symbol>
   <symbol id="t-openai" viewBox="0 0 24 24"><path d="M9.205 8.658v-2.26c0-.19.072-.333.238-.428l4.543-2.616c.619-.357 1.356-.523 2.117-.523 2.854 0 4.662 2.212 4.662 4.566 0 .167 0 .357-.024.547l-4.71-2.759a.797.797 0 00-.856 0l-5.97 3.473zm10.609 8.8V12.06c0-.333-.143-.57-.429-.737l-5.97-3.473 1.95-1.118a.433.433 0 01.476 0l4.543 2.617c1.309.76 2.189 2.378 2.189 3.948 0 1.808-1.07 3.473-2.76 4.163zM7.802 12.703l-1.95-1.142c-.167-.095-.239-.238-.239-.428V5.899c0-2.545 1.95-4.472 4.591-4.472 1 0 1.927.333 2.712.928L8.23 5.067c-.285.166-.428.404-.428.737v6.898zM12 15.128l-2.795-1.57v-3.33L12 8.658l2.795 1.57v3.33L12 15.128zm1.796 7.23c-1 0-1.927-.332-2.712-.927l4.686-2.712c.285-.166.428-.404.428-.737v-6.898l1.974 1.142c.167.095.238.238.238.428v5.233c0 2.545-1.974 4.472-4.614 4.472zm-5.637-5.303l-4.544-2.617c-1.308-.761-2.188-2.378-2.188-3.948A4.482 4.482 0 014.21 6.327v5.423c0 .333.143.571.428.738l5.947 3.449-1.95 1.118a.432.432 0 01-.476 0zm-.262 3.9c-2.688 0-4.662-2.021-4.662-4.519 0-.19.024-.38.047-.57l4.686 2.71c.286.167.571.167.856 0l5.97-3.448v2.26c0 .19-.07.333-.237.428l-4.543 2.616c-.619.357-1.356.523-2.117.523zm5.899 2.83a5.947 5.947 0 005.827-4.756C22.287 18.339 24 15.84 24 13.296c0-1.665-.713-3.282-1.998-4.448.119-.5.19-.999.19-1.498 0-3.401-2.759-5.947-5.946-5.947-.642 0-1.26.095-1.88.31A5.962 5.962 0 0010.205 0a5.947 5.947 0 00-5.827 4.757C1.713 5.447 0 7.945 0 10.49c0 1.666.713 3.283 1.998 4.448-.119.5-.19 1-.19 1.499 0 3.401 2.759 5.946 5.946 5.946.642 0 1.26-.095 1.88-.309a5.96 5.96 0 004.162 1.713z"></path></symbol>
   <symbol id="t-gemini" viewBox="0 0 24 24"><path d="M11.04 19.32Q12 21.51 12 24q0-2.49.93-4.68.96-2.19 2.58-3.81t3.81-2.55Q21.51 12 24 12q-2.49 0-4.68-.93a12.3 12.3 0 0 1-3.81-2.58 12.3 12.3 0 0 1-2.58-3.81Q12 2.49 12 0q0 2.49-.96 4.68-.93 2.19-2.55 3.81a12.3 12.3 0 0 1-3.81 2.58Q2.49 12 0 12q2.49 0 4.68.96 2.19.93 3.81 2.55t2.55 3.81"/></symbol>
@@ -408,18 +405,18 @@ html.paged{overflow:hidden}
       </defs>
       <circle cx="850" cy="358" r="420" fill="url(#hg)"/>
       <image id="brainD" href="img/brain.webp" x="600" y="150" width="500" height="416.2"/>
-      <text class="rise" x="72" y="382" font-size="127.5" font-weight="900" style="font-stretch:125%;font-variation-settings:'wdth' 125;letter-spacing:-.035em;--d:.05s" fill="#101530">Work</text>
-      <text class="rise" id="smD" x="72" y="491.65" font-size="127.5" font-weight="900" style="font-stretch:125%;font-variation-settings:'wdth' 125;letter-spacing:-.035em;--d:.18s" fill="#101530">smart</text>
+      <text class="rise" x="72" y="382" font-size="127.5" font-weight="900" style="letter-spacing:-.035em;--d:.05s" fill="#101530">Work</text>
+      <text class="rise" id="smD" x="72" y="491.65" font-size="127.5" font-weight="900" style="letter-spacing:-.035em;--d:.18s" fill="#101530">smart</text>
       <circle class="pop" id="dotD" cx="460" cy="482" r="9.56" fill="#f2651a"/>
-      <text class="nothard" x="76" y="566" font-size="46" font-weight="800" style="font-stretch:125%;font-variation-settings:'wdth' 125;letter-spacing:-.01em">not hard.</text>
+      <text class="nothard" x="76" y="566" font-size="46" font-weight="800" style="letter-spacing:-.01em">not hard.</text>
       <g class="rot rise" style="--d:1.2s" data-x="1114" data-y="388" data-size="39" data-lx="1116" data-ly="330" data-ls="25" data-id="d"></g>
     </svg>
     <svg class="ph" viewBox="0 0 390 680" role="img" aria-hidden="true">
       <image id="brainP" href="img/brain.webp" x="4" y="108" width="222" height="184.8"/>
-      <text class="rise" x="20" y="512" font-size="88.5" font-weight="900" style="font-stretch:125%;font-variation-settings:'wdth' 125;letter-spacing:-.035em;--d:.05s" fill="#101530">Work</text>
-      <text class="rise" id="smP" x="20" y="588.1" font-size="88.5" font-weight="900" style="font-stretch:125%;font-variation-settings:'wdth' 125;letter-spacing:-.035em;--d:.18s" fill="#101530">smart</text>
+      <text class="rise" x="20" y="512" font-size="88.5" font-weight="900" style="letter-spacing:-.035em;--d:.05s" fill="#101530">Work</text>
+      <text class="rise" id="smP" x="20" y="588.1" font-size="88.5" font-weight="900" style="letter-spacing:-.035em;--d:.18s" fill="#101530">smart</text>
       <circle class="pop" id="dotP" cx="330" cy="581.5" r="6.64" fill="#f2651a"/>
-      <text class="nothard" x="23" y="640" font-size="32" font-weight="800" style="font-stretch:125%;font-variation-settings:'wdth' 125;letter-spacing:-.01em;stroke-width:.85">not hard.</text>
+      <text class="nothard" x="23" y="640" font-size="32" font-weight="800" style="letter-spacing:-.01em;stroke-width:1.7">not hard.</text>
       <g class="rot rise" style="--d:1.2s" data-x="233" data-y="224" data-size="19" data-lx="234" data-ly="195" data-ls="14" data-id="p"></g>
     </svg>
     <canvas class="brainlive" id="brainLive" aria-hidden="true"></canvas>
@@ -675,11 +672,11 @@ const WCOL = [C.royal, C.royal, C.royal, C.ember, C.ember, C.ember, C.ink, C.ink
 const rots = [...document.querySelectorAll('.rot')].map(g => {
   const x = +g.dataset.x, y = +g.dataset.y, s = +g.dataset.size, id = 'rc' + g.dataset.id, ls = +g.dataset.ls;
   const ph = s * 1.36, py = y - s * 0.98;
-  g.innerHTML = `<text class="lead1" x="${x}" y="${g.dataset.ly}" text-anchor="middle" font-size="${ls}" font-weight="700" fill="${C.ink}" style="font-stretch:112%;font-variation-settings:'wdth' 112;letter-spacing:-.015em">We'll build</text>` +
+  g.innerHTML = `<text class="lead1" x="${x}" y="${g.dataset.ly}" text-anchor="middle" font-size="${ls}" font-weight="700" fill="${C.ink}" style="letter-spacing:-.015em">We'll build</text>` +
     `<clipPath id="${id}"><rect class="pc" x="${x}" y="${py}" height="${ph}" rx="${ph / 2}"/></clipPath>` +
     `<rect class="pill" x="${x}" y="${py}" height="${ph}" rx="${ph / 2}" style="fill:${WCOL[0]};transition:fill .7s cubic-bezier(.4,0,.2,1)"/>` +
     `<g clip-path="url(#${id})">` + WORDS.map((w, i) =>
-      `<text class="rw" x="${x + s * 0.5}" y="${y}" font-size="${s}" font-weight="800" fill="#fff" style="font-stretch:112%;font-variation-settings:'wdth' 112;letter-spacing:-.025em;transform:translateY(${i ? s * 1.3 : 0}px);opacity:${i ? 0 : 1}">${esc(w)}</text>`).join('') + '</g>';
+      `<text class="rw" x="${x + s * 0.5}" y="${y}" font-size="${s}" font-weight="800" fill="#fff" style="letter-spacing:-.025em;transform:translateY(${i ? s * 1.3 : 0}px);opacity:${i ? 0 : 1}">${esc(w)}</text>`).join('') + '</g>';
   return {g, s, x, wl: [], cur: 0};
 });
 function setPill(r, w) {
