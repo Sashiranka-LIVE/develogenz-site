@@ -169,15 +169,8 @@ export async function createWall(canvas, { calm }) {
   }
 
   const look = { x: 0, y: 0 }, aim = { x: 0, y: 0 }, spot = { x: 0, y: 0, on: 0 };
-  let tilt = null, level = null, touched = 0;
+  let touched = 0;
   const place = e => { const b = canvas.getBoundingClientRect(); return [(e.clientX - b.left - W/2)/px, -(e.clientY - b.top - H/2)/px]; };
-  // phones that report how they are held: tilting the phone turns the scene
-  if (!calm) addEventListener('deviceorientation', e => {
-    if (e.gamma == null || e.beta == null) return;
-    level = level ? { x: level.x + (e.gamma - level.x)*.01, y: level.y + (e.beta - level.y)*.01 } : { x: e.gamma, y: e.beta };
-    const clip = v => Math.max(-.5, Math.min(.5, v/40));
-    tilt = { x: clip(e.gamma - level.x), y: clip(e.beta - level.y) };
-  });
   let hello = 0, nextTap = 0, frames = 0, spent = 0;
   return {
     build,
@@ -195,12 +188,12 @@ export async function createWall(canvas, { calm }) {
       if (u.intro.value < 1) u.intro.value = Math.min(1, u.intro.value + dt/1.9);
       v.x += (spot.x - v.x)*q; v.y += (spot.y - v.y)*q; v.z += (spot.on - v.z)*q;
       for (let i = 0; i < 4; i++) { const a = u.taps.value; a[i*4 + 2] += dt; if (a[i*4 + 2] > 4) a[i*4 + 3] = 0; }
-      // nobody is touching: follow the phone's tilt, or drift a little so the depth shows
+      // nobody is touching: the view holds still
       touched += ((spot.on ? 1 : 0) - touched)*slow;
       // on arrival he turns to one side, then the other, to show that he is 3D
       const s = hello, show = calm || s >= 1 ? 0 : Math.sin(s*Math.PI*2)*(1 - s*.45)*.62;
       hello = Math.min(1, hello + dt/3.4);
-      const rest = calm ? { x: 0, y: 0 } : tilt || { x: Math.sin(time*.55)*.24*s*s + show, y: Math.sin(time*.4 + 1)*.1 };
+      const rest = calm ? { x: 0, y: 0 } : { x: show, y: 0 };
       const gx = calm ? 0 : rest.x + (aim.x - rest.x)*touched, gy = calm ? 0 : rest.y + (aim.y - rest.y)*touched;
       look.x += (gx - look.x)*slow; look.y += (gy - look.y)*slow;
 
