@@ -1,9 +1,10 @@
-/* DEVELOGENZ brand: ink, paper, red. Poppins for titles, Archivo for text. */
-@font-face{font-family:Poppins;font-weight:600;font-display:swap;src:url(fonts/poppins-latin-600-normal.woff2) format("woff2")}
-@font-face{font-family:Poppins;font-weight:700;font-display:swap;src:url(fonts/poppins-latin-700-normal.woff2) format("woff2")}
-@font-face{font-family:Archivo;font-weight:100 900;font-display:swap;src:url(fonts/archivo-latin-wght-normal.woff2) format("woff2")}
+/* DEVELOGENZ brand: ink, paper, red. SF Pro (Inter where SF Pro is missing) for all text. */
+/* SF Pro comes from the visitor's own Apple device (Apple's licence bars hosting it); Inter is the look-alike elsewhere, as on develogenz.dev */
+@font-face{font-family:Inter;src:url(fonts/inter.woff2) format('woff2');font-weight:100 900;font-display:swap}
+:root{--sf:Inter,system-ui,sans-serif}
+:root.apple{--sf:-apple-system,BlinkMacSystemFont,Inter,system-ui,sans-serif}
 :root{color-scheme:light;--ink:#0c0c0b;--paper:#f6f3ec;--red:#ff4226;--soft:#bdb7af;--deep:#b3230d;
-  --g:clamp(20px,4.4vw,72px);--title:Poppins,Arial,sans-serif;--text:Archivo,Arial,sans-serif}
+  --g:clamp(20px,4.4vw,72px);--title:var(--sf);--text:var(--sf)}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:56px;-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--ink);color:var(--paper);font:400 15px/1.55 var(--text);overflow-x:clip;-webkit-font-smoothing:antialiased}

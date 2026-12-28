@@ -23,7 +23,7 @@ export function createDevices(canvas, projects, { calm, onPick, onOpen }) {
   };
   // the back of every print: brand red with the initials
   const mark = document.createElement('canvas'); mark.width = mark.height = 512;
-  const c = mark.getContext('2d'); c.fillStyle = '#ff4226'; c.fillRect(0, 0, 512, 512); c.fillStyle = '#0c0c0b'; c.font = '700 210px Poppins, Arial'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText('TL', 250, 268);
+  const c = mark.getContext('2d'); c.fillStyle = '#ff4226'; c.fillRect(0, 0, 512, 512); c.fillStyle = '#0c0c0b'; c.font = '700 210px -apple-system, BlinkMacSystemFont, Inter, Arial'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText('TL', 250, 268);
   const back = new T.CanvasTexture(mark); back.colorSpace = T.SRGBColorSpace;
   const items = projects.map((p, i) => {
     const mat = face(p), g = new T.Group(), body = new T.Group(), h = p.w === p.h ? 2.5 : 3, w = h*p.w/p.h;
