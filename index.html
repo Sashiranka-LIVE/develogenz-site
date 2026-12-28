@@ -16,7 +16,7 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="DEVELOGENZ: Work smart, not hard. A rope brain marked AI.">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="claude:search" content="A white business website for a software studio in Colombo, Sri Lanka. A rope brain marked AI sits in the hero, and a thin braided cable runs from it down the page, lighting each section title as you scroll. It lists services, a featured project above a filtered grid of client work, a five-step timeline threaded with a braided cable that draws as you scroll, and a swipe carousel of three team members. Similar to an agency or studio landing page.">
+<meta name="claude:search" content="A white business website for a software studio in Colombo, Sri Lanka. A rope brain marked AI sits in the hero, and a thin braided cable runs from it down the page, lighting each section title as you scroll. It lists services, a featured project above a filtered grid of client work, a five-step timeline threaded with a braided cable that draws as you scroll, and a swipe carousel of team members. Similar to an agency or studio landing page.">
 <script>if(/Mac|iPhone|iPad|iPod/.test(navigator.platform))document.documentElement.classList.add('apple')</script>
 <style>
 /* SF Pro comes from the visitor's own Apple device (Apple's licence bars hosting it); Inter is the look-alike elsewhere */
@@ -226,6 +226,10 @@ h2 .ln{display:inline-block}
 .tm-info h3{margin:0;font:800 clamp(28px,3vw,40px)/1.1 var(--sf);letter-spacing:-.04em}
 .tm-info p{margin:5px auto 0;max-width:30ch;min-height:2.8em;font-size:clamp(16px,1.5vw,19px);line-height:1.4;color:var(--slate)}
 .tm-go{display:flex;justify-content:center;margin-top:12px}
+.tm-go{min-height:52px;align-items:center}
+.tm-go [hidden]{display:none}
+.tm-skills{display:flex;flex-wrap:wrap;justify-content:center;gap:7px;margin:0;padding:0 16px;list-style:none}
+.tm-skills li{padding:9px 14px;border-radius:99px;background:#eef0fb;color:var(--ink);font-size:15px;font-weight:600;line-height:1.2}
 .tm-go .btn{height:52px;padding:0 34px;font-size:17px;font-weight:700}
 .tm-dots{display:flex;justify-content:center;margin-top:18px}
 .tm-dots button{width:30px;height:40px;border:0;background:none;padding:0;cursor:pointer;display:grid;place-items:center;-webkit-tap-highlight-color:transparent}
@@ -447,7 +451,7 @@ html.paged{overflow:hidden}
     <p class="lead">The people who design and build your work.</p>
     <div class="tm-wrap" id="tmWrap"><div class="tm" id="tm" data-lenis-prevent-wheel tabindex="0" role="region" aria-roledescription="carousel" aria-label="Team, swipe or use the arrow keys"></div></div>
     <div class="tm-info" id="tmInfo" aria-live="polite"><h3 id="tmName"></h3><p id="tmRole"></p></div>
-    <div class="tm-go"><a class="btn" id="tmGo" href="#connect" target="_blank" rel="noopener">View Work</a></div>
+    <div class="tm-go"><a class="btn" id="tmGo" href="#connect" target="_blank" rel="noopener">View Work</a><ul class="tm-skills" id="tmSkills" hidden></ul></div>
     <div class="tm-dots" id="tmDots"></div>
   </section>
 
@@ -518,6 +522,8 @@ const ICONS = [
   ['sanjana', 'Sanjana Deshan', 'Senior software developer, mobile apps and business systems', 'cream', 'https://sashiranka-live.github.io/Sanjana-Portfolio/'],
   ['tineesha', 'Tineesha Logeeth', 'Senior designer, branding', 'ember', 'https://develogenz.dev/tineesha/'],
   ['danuk', 'Danuk Biyanwila', 'Senior web developer and website project handler', 'royal', 'https://sashiranka-live.github.io/Danuk-portfolio/'],
+  // no portfolio yet: the skills stand where View Work would be
+  ['uiux', 'Name to add', 'Interactive UI/UX designer', 'ember', null, ['Interfaces', 'Websites', 'Software']],
   ['yowash', 'Yowash Rangajeewa', 'Chief Financial Officer', 'cream', 'https://sashiranka-live.github.io/Yowash-Portfolio/']];
 
 const MONO = {'figma-color': 'figma', illustrator: 'illustrator-m', photoshop: 'photoshop-m', indesign: 'indesign-m'};
@@ -756,7 +762,7 @@ document.querySelectorAll('[data-later]').forEach(b => b.addEventListener('click
 
 const phoneQ = matchMedia('(max-width: 759px)');
 /* ---------- Meet the team: a native swipe carousel; name, role, View Work and dots follow the card that settles in the middle ---------- */
-const tm = document.getElementById('tm'), tmDots = document.getElementById('tmDots'), tmInfo = document.getElementById('tmInfo'), tmGo = document.getElementById('tmGo');
+const tm = document.getElementById('tm'), tmDots = document.getElementById('tmDots'), tmInfo = document.getElementById('tmInfo'), tmGo = document.getElementById('tmGo'), tmSkills = document.getElementById('tmSkills');
 tm.innerHTML = ICONS.map(([k, n, r, bg], i) =>
   `<figure class="tc" role="group" aria-roledescription="slide" aria-label="${i + 1} of ${ICONS.length}: ${esc(n)}"><div class="pl" style="background-image:url(img/bg-${bg}.webp)"></div><div class="who"><img src="img/p-${k}.webp?v=3" alt="${esc(n)}" width="912" height="900" loading="lazy" decoding="async"></div></figure>`).join('');
 tmDots.innerHTML = ICONS.map(([, n], i) => `<button type="button" aria-label="Show ${esc(n)}" data-i="${i}"></button>`).join('');
@@ -776,9 +782,11 @@ function tmNearest() {
 function tmSelect(i, instant) {
   if (i === tmAct) return;
   tmAct = i;
-  const [, n, r, , url] = ICONS[i];
+  const [, n, r, , url, skills] = ICONS[i];
   tdots.forEach((b, j) => b.setAttribute('aria-current', String(j === i)));
-  tmGo.href = url; tmGo.setAttribute('aria-label', `View work by ${n}`);
+  tmGo.hidden = !url; tmSkills.hidden = !!url;
+  if (url) { tmGo.href = url; tmGo.setAttribute('aria-label', `View work by ${n}`); }
+  else tmSkills.innerHTML = skills.map(t => `<li>${esc(t)}</li>`).join('');
   const put = () => { document.getElementById('tmName').textContent = n; document.getElementById('tmRole').textContent = r; };
   if (instant || reduce) { put(); return; }
   tmInfo.classList.add('swap'); tmInfo.getBoundingClientRect(); put();
