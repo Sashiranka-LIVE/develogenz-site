@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tineesha Logeeth</title>
+<meta name="claude:search" content="The portfolio website of Tineesha Logeeth, a brand designer in Sri Lanka. It opens on a 3D tile wall lit teal and red, then shows posters, cover art and social ads as 3D prints to turn around, toy blocks for each design tool, work history and contact details.">
+<meta name="description" content="Tineesha Logeeth is Senior Designer of Branding at DEVELOGENZ (Pvt) Ltd in Sri Lanka, making brand identities, posters, cover art and video.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Tineesha Logeeth, Senior Designer of Branding">
+<meta property="og:description" content="Brand identities, posters, cover art and video. A 3D interactive portfolio.">
+<meta name="theme-color" content="#0c0c0b">
+<link rel="canonical" href="https://develogenz.dev/tineesha/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%23ff4226' d='M0 0h32v32H0z'/%3E%3Cpath fill='%230c0c0b' d='M7 7h16v5h-5.500v13h-5V12H7z'/%3E%3Ccircle cx='27' cy='23' r='2.4' fill='%23f6f3ec'/%3E%3C/svg%3E">
+<link rel="preload" href="fonts/poppins-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="img/tineesha-hero.webp" as="image" type="image/webp" fetchpriority="high">
+<link rel="stylesheet" href="style.css?v=5">
+<link rel="modulepreload" href="js/wall.js?v=5">
+<link rel="modulepreload" href="js/three.min.js">
+</head>
+<body>
+<a class="skip" href="#about">Skip to content</a>
+
+<header class="top" id="top">
+  <a class="name" href="#home">Tineesha Logeeth</a>
+  <button class="toggle" id="toggle" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+  <nav id="nav" aria-label="Main">
+    <a href="#about">About</a>
+    <a href="#projects">Works</a>
+    <a href="#skills">Tools</a>
+    <a href="#path">Path</a>
+    <a href="#contact">Contact</a>
+  </nav>
+</header>
+
+<main>
+  <section class="stage" id="home" aria-label="Introduction">
+    <div class="pin">
+      <img class="still" src="img/tineesha-hero.webp" alt="Portrait of Tineesha Logeeth in a dark suit and tie, looking to the side, lit teal from the left and red from the right" width="948" height="900" fetchpriority="high" decoding="sync">
+      <canvas id="wall" aria-hidden="true"></canvas>
+      <div class="side front" id="front">
+        <h1>Tineesha<br>Logeeth<span class="end"></span></h1>
+        <div class="lede">
+          <p>Senior Designer of Branding at DEVELOGENZ.</p>
+        </div>
+      </div>
+      <div class="side back" id="back">
+        <img class="wordmark" src="img/develogenz-wordmark.svg" alt="DEVELOGENZ (Pvt) Ltd" width="643" height="143">
+        <div class="sign"><img src="img/sd-sign.svg" alt="SD signature" width="1437" height="739"></div>
+        <div class="role">
+          <h2>Senior Designer, Branding</h2>
+          <p>A software studio in Colombo for websites, apps and branding.</p>
+        </div>
+      </div>
+    </div>
+    <script>
+    // Where the portrait stands, in screen pixels. The plain photo is placed here at once,
+    // and js/wall.js puts the 3D one on the same spot, so nobody sees the change-over.
+    function portraitBox(W, H) {
+      var h1 = document.querySelector('#front h1'), lede = document.querySelector('#front .lede'), ratio = 1222/1287;
+      if (W <= 900 && H > W) { // phones and tablets held upright: under the name, above the text
+        var top = h1.offsetTop + h1.offsetHeight + 64, foot = H - lede.offsetHeight + 14;
+        var w = Math.min(W*1.5, Math.max(W*1.1, (foot - top + W*.05)/ratio));
+        return { width: w, left: (W - w)/2 - w*.015, foot: foot, ratio: ratio };
+      }
+      var pw = Math.min(H*.98/ratio, W*.68);
+      return { width: pw, left: W*1.05 - pw, foot: H*1.03, ratio: ratio };
+    }
+    (function () {
+      var pin = document.querySelector('.pin'), still = document.querySelector('.still');
+      function place() {
+        var b = portraitBox(pin.clientWidth, pin.clientHeight);
+        still.style.setProperty('--w', b.width + 'px'); still.style.setProperty('--x', b.left + 'px'); still.style.setProperty('--y', b.foot - b.width*b.ratio + 'px');
+      }
+      place(); addEventListener('resize', place); if (document.fonts) document.fonts.ready.then(place);
+    })();
+    </script>
+  </section>
+
+  <section class="about" id="about">
+    <div class="about-text">
+      <h2>I tell stories you can see<span class="end"></span></h2>
+      <p>For four years I’ve made posters, cover art, social ads and videos. At DEVELOGENZ I look after how a brand looks, everywhere it shows up.</p>
+      <dl>
+        <div><dt>Based in</dt><dd>Divulapitiya, Sri Lanka</dd></div>
+        <div><dt>Speaks</dt><dd>Sinhala and English</dd></div>
+      </dl>
+    </div>
+    <div class="pins" id="pins" role="group" aria-label="Selected works. Choose one to see it in 3D."></div>
+  </section>
+
+  <section class="projects" id="projects">
+    <h2>Posters you can turn around<span class="end"></span></h2>
+    <div class="show">
+      <div class="device" id="device">
+        <canvas id="devices" tabindex="0" role="img" aria-label="3D print of the selected work. Drag to turn it."></canvas>
+        <img class="flat" id="flat" alt="">
+      </div>
+      <div class="info" id="info" aria-live="polite"></div>
+    </div>
+    <div class="tabs" id="tabs" role="group" aria-label="Choose a work"></div>
+    <p class="more"><a href="https://drive.google.com/drive/folders/1VNSSyg3D92JFFdVuxlCNAdddOvlXLphO" target="_blank" rel="noopener">Full collection on Google Drive</a></p>
+  </section>
+
+  <section class="skills" id="skills">
+    <div class="skills-head">
+      <h2>Tools I design with<span class="end"></span></h2>
+    </div>
+    <div class="box">
+      <canvas id="blocks" aria-hidden="true"></canvas>
+      <div class="tool" id="tool" aria-live="polite"></div>
+      <button class="again" id="again" type="button" aria-label="Drop the blocks again" title="Drop the blocks again"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2.300 6.200M20 4.500V11h-6.500"/></svg></button>
+    </div>
+    <ul class="names" id="names" aria-label="Tools"></ul>
+  </section>
+
+  <section class="path" id="path">
+    <h2>How I got here<span class="end"></span></h2>
+    <ol>
+      <li class="now"><span class="when">Now</span><div><h3>Senior Designer, Branding</h3><p>DEVELOGENZ (Pvt) Ltd, Colombo</p></div></li>
+      <li><span class="when">2026</span><div><h3>Designer and video editor</h3><p>Inspire College</p></div></li>
+      <li><span class="when">2024 to 2025</span><div><h3>Designer and video editor</h3><p>Fadna Life Science</p></div></li>
+      <li><span class="when">2023 to 2024</span><div><h3>Trainee, then promoted designer</h3><p>SML Dualplast Lanka</p></div></li>
+      <li><span class="when">2022 to 2026</span><div><h3>Freelance designer and video editor</h3><p>Brands, artists and events</p></div></li>
+    </ol>
+    <div class="certs">
+      <h3>Education</h3>
+      <ul>
+        <li>Bachelor of Information Technology, reading<span>University of Moratuwa</span></li>
+        <li>Ordinary Level and Advanced Level<span>C. W. W. Kannangara Central College, Hunumulla</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="faq" id="services">
+    <h2>What I can make for you<span class="end"></span></h2>
+    <div class="asks">
+      <details open><summary>Brand identity</summary><p>Logo, colours, type and the rules that keep them together.</p></details>
+      <details><summary>Posters and cover art</summary><p>For tours, films, events and singles, in Sinhala or English.</p></details>
+      <details><summary>Social ads and posts</summary><p>Campaigns, greetings and everyday posts.</p></details>
+      <details><summary>Video editing</summary><p>Cutting, titles and motion graphics.</p></details>
+    </div>
+  </section>
+
+  <section class="contact" id="contact">
+    <h2>Have an idea? Let’s make it visible.</h2>
+    <div class="reach">
+      <div class="mail">
+        <a href="mailto:ahseenit02@gmail.com">ahseenit02@gmail.com</a>
+        <button id="copy" type="button">Copy</button>
+      </div>
+      <a class="phone" href="tel:+94781674288">+94 78 167 4288</a>
+    </div>
+    <ul class="links">
+      <li><a href="https://wa.me/94781674288" target="_blank" rel="noopener">WhatsApp</a></li>
+      <li><a href="https://www.linkedin.com/in/tineesha-logeeth-b2633a256/" target="_blank" rel="noopener">LinkedIn</a></li>
+      <li><a href="https://www.instagram.com/tineesha___" target="_blank" rel="noopener">Instagram</a></li>
+      <li><a href="https://www.facebook.com/share/1BHj5BUZCT/?mibextid=wwXIfr" target="_blank" rel="noopener">Facebook</a></li>
+    </ul>
+  </section>
+</main>
+
+<footer>
+  <img src="img/develogenz-wordmark.svg" alt="DEVELOGENZ (Pvt) Ltd" width="643" height="143">
+  <p>© 2026 Tineesha Logeeth</p>
+</footer>
+<dialog id="full" aria-label="Full picture"><button id="shut" type="button">Close</button><img id="big" alt=""></dialog>
+<script type="module" src="js/main.js?v=5"></script>
+</body>
+</html>
