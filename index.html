@@ -493,23 +493,23 @@ html.paged{overflow:hidden}
 .bg-rules .mk{width:72%;height:72%}
 .bg-use{grid-column:1/-1}
 .phones{display:flex;gap:18px;flex-wrap:wrap}
-.ph{width:200px;height:400px;border-radius:30px;padding:16px 14px;box-shadow:0 0 0 6px #101530,0 18px 40px #10153033;position:relative;overflow:hidden;margin:6px}
-.ph.splash{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px}
-.ph.splash .mk{width:84px;height:84px}.ph.splash b{font:700 22px/1 var(--sf);letter-spacing:-.035em}.ph.splash small{position:absolute;bottom:22px;font:500 11px/1 var(--sf);opacity:.75}
-.ph.home{background:#fff;display:flex;flex-direction:column;gap:10px;padding-top:22px}
+.phm{width:200px;height:400px;border-radius:30px;padding:16px 14px;box-shadow:0 0 0 6px #101530,0 18px 40px #10153033;position:relative;overflow:hidden;margin:6px}
+.phm.splash{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px}
+.phm.splash .mk{width:84px;height:84px}.phm.splash b{font:700 22px/1 var(--sf);letter-spacing:-.035em}.phm.splash small{position:absolute;bottom:22px;font:500 11px/1 var(--sf);opacity:.75}
+.phm.home{background:#fff;display:flex;flex-direction:column;gap:10px;padding-top:22px}
 .ph-bar{display:flex;align-items:center;gap:8px}.ph-ic{width:30px;border-radius:9px}.ph-bar b{font:700 16px/1 var(--sf);letter-spacing:-.03em;color:var(--i)}
 .ph-h{margin:6px 0 4px!important;font:650 19px/1.15 var(--sf);letter-spacing:-.03em;color:var(--i)}
 .ph-row{display:flex;align-items:center;gap:10px;padding:10px;border-radius:14px;background:color-mix(in srgb,var(--a) 22%,#fff)}
 .ph-row i{flex:none;width:30px;height:30px;border-radius:9px;background:var(--p)}
 .ph-row span{flex:1;display:grid;gap:5px}.ph-row b{display:block;height:7px;width:80%;border-radius:4px;background:color-mix(in srgb,var(--i) 70%,#fff)}.ph-row em{display:block;height:6px;width:55%;border-radius:4px;background:color-mix(in srgb,var(--i) 25%,#fff)}
 .ph-btn{margin-top:auto;display:grid;place-items:center;height:40px;border-radius:99px;background:var(--p);color:var(--pf);font:600 14px/1 var(--sf)}
-@media(max-width:900px){.ph{width:calc(50% - 22px);height:auto;aspect-ratio:1/2;min-width:140px}.phones{gap:8px}}
-.ph.detail{background:#fff;display:flex;flex-direction:column;gap:12px;padding:0 0 14px}.ph.detail>*:not(.ph-top){margin:0 14px}
+@media(max-width:900px){.phm{width:calc(50% - 22px);height:auto;aspect-ratio:1/2;min-width:140px}.phones{gap:8px}}
+.phm.detail{background:#fff;display:flex;flex-direction:column;gap:12px;padding:0 0 14px}.phm.detail>*:not(.ph-top){margin:0 14px}
 .ph-top{display:flex;flex-direction:column;align-items:flex-start;gap:8px;padding:30px 16px 18px;background:var(--p)}.ph-top .mk{width:34px;height:34px}.ph-top b{font:650 17px/1.1 var(--sf);letter-spacing:-.025em}
 .ph-line{display:flex;justify-content:space-between;align-items:center;padding-bottom:10px;border-bottom:1px solid #eceef4}
 .ph-line b{display:block;height:7px;width:46%;border-radius:4px;background:color-mix(in srgb,var(--i) 55%,#fff)}.ph-line em{display:block;height:7px;width:22%;border-radius:4px;background:color-mix(in srgb,var(--i) 30%,#fff)}
 .ph-line.tot{border:0}.ph-line.tot b{background:var(--i);height:9px;width:30%}.ph-line.tot em{background:var(--p);height:9px;width:30%}
-@media(max-width:900px){.ph.detail{display:none}}
+@media(max-width:900px){.phm.detail{display:none}}
 /* phones and small tablets: cards two to a row, an odd one out takes the whole row */
 @media(max-width:900px){
   .svcs,.pv-works.svcs{grid-template-columns:1fr 1fr;gap:10px}
@@ -865,10 +865,10 @@ function brandGuide(k) {
       <div class="bg-card bg-app"><p class="bg-l">${isApp ? 'App icon' : 'Icon'}</p><div class="bg-sizes">${icon}${icon}${icon}</div><p class="bg-home">${icon}<span>${esc(n)}</span></p></div>
       <div class="bg-card bg-col"><p class="bg-l">Colours</p><div class="bg-sw">${pal.map(([h, r]) => `<button class="sw" type="button" data-hex="${h}" style="--s:${h}" aria-label="${r} ${h}, copy"><i></i><b>${r}</b><span>${h}</span></button>`).join('')}</div><p class="bg-n">Tap a colour to copy it.</p></div>
       <div class="bg-card bg-use"><p class="bg-l">In the app</p><div class="phones">
-        <div class="ph splash" style="background:${p};color:${CONCEPT[k].fg}">${markOnly(k, CONCEPT[k].fg)}<b>${esc(n)}</b><small>by DEVELOGENZ</small></div>
-        <div class="ph home" style="--p:${p};--pf:${pf};--a:${pal[1][0]};--i:${pal[2][0]}"><div class="ph-bar">${conceptIcon(k, 'ph-ic')}<b>${esc(n)}</b></div><p class="ph-h">${esc(CONCEPT[k].line)}</p>
+        <div class="phm splash" style="background:${p};color:${CONCEPT[k].fg}">${markOnly(k, CONCEPT[k].fg)}<b>${esc(n)}</b><small>by DEVELOGENZ</small></div>
+        <div class="phm home" style="--p:${p};--pf:${pf};--a:${pal[1][0]};--i:${pal[2][0]}"><div class="ph-bar">${conceptIcon(k, 'ph-ic')}<b>${esc(n)}</b></div><p class="ph-h">${esc(CONCEPT[k].line)}</p>
           <div class="ph-row"><i></i><span><b></b><em></em></span></div><div class="ph-row"><i></i><span><b></b><em></em></span></div><div class="ph-row"><i></i><span><b></b><em></em></span></div><span class="ph-btn">Get started</span></div>
-        <div class="ph detail" style="--p:${p};--pf:${pf};--a:${pal[1][0]};--i:${pal[2][0]}"><div class="ph-top" style="color:${pf}">${markOnly(k, pf)}<b>${esc(WDESC[k])}</b></div>
+        <div class="phm detail" style="--p:${p};--pf:${pf};--a:${pal[1][0]};--i:${pal[2][0]}"><div class="ph-top" style="color:${pf}">${markOnly(k, pf)}<b>${esc(WDESC[k])}</b></div>
           <div class="ph-line"><b></b><em></em></div><div class="ph-line"><b></b><em></em></div><div class="ph-line"><b></b><em></em></div><div class="ph-line tot"><b></b><em></em></div><span class="ph-btn">Share</span></div>
       </div><p class="bg-n">Splash screen, first screen and a detail screen, drawn from this guide.</p></div>
       <div class="bg-card bg-type"><p class="bg-l">Type</p><div class="bg-tw"><b class="bg-aa">Aa</b><div><p class="bg-fn">SF Pro</p><p class="bg-n">Inter on devices without SF Pro.</p></div></div>
