@@ -39,6 +39,7 @@
       "logo": "https://develogenz.dev/img/icon-512.png",
       "image": "https://develogenz.dev/img/og.jpg",
       "slogan": "Work smart, not hard.",
+      "founder": {"@type": "Person", "name": "Sashiranka D. Fernando", "url": "https://sashiranka.me/"},
       "description": "Mobile apps, business systems, web stores, websites and branding, built by a software studio in Colombo, Sri Lanka.",
       "address": {"@type": "PostalAddress", "addressLocality": "Colombo", "addressCountry": "LK"},
       "areaServed": "LK",
@@ -559,6 +560,7 @@ const WORK = [
   ['ranapathi', 'Ranapathi Docs', 2, ['Android']], ['lavindry', 'LaVindry', 2, ['Web app']],
   ['formtoprint', 'Form to Print', 2, ['Web']], ['certificate', 'Certificate Studio', 2, ['Web']]];
 const ICONS = [
+  ['sashiranka', 'Sashiranka D. Fernando', 'Founder', 'royal', 'https://sashiranka.me/'],
   ['sanjana', 'Sanjana Deshan', 'Senior software engineer, mobile apps and business systems', 'cream', 'https://sashiranka-live.github.io/Sanjana-Portfolio/'],
   ['tineesha', 'Tineesha Logeeth', 'Business consulting and branding', 'ember', 'https://develogenz.dev/tineesha/'],
   ['danuk', 'Danuk Biyanwila', 'Senior web developer', 'royal', 'https://sashiranka-live.github.io/Danuk-portfolio/'],
@@ -801,6 +803,7 @@ document.querySelectorAll('[data-later]').forEach(b => b.addEventListener('click
 
 
 const phoneQ = matchMedia('(max-width: 759px)');
+const TM_START = 2; // the carousel opens on Tineesha, as before
 /* ---------- Meet the team: a native swipe carousel; name, role, View Work and dots follow the card that settles in the middle ---------- */
 const tm = document.getElementById('tm'), tmDots = document.getElementById('tmDots'), tmInfo = document.getElementById('tmInfo'), tmGo = document.getElementById('tmGo'), tmSkills = document.getElementById('tmSkills');
 tm.innerHTML = ICONS.map(([k, n, r, bg], i) =>
@@ -862,7 +865,7 @@ function tmRibbon() {
   el.setAttribute('width', W); el.setAttribute('height', H); el.setAttribute('viewBox', `0 0 ${W} ${H}`);
   el.innerHTML = braid([{P: P1, s: 1}, {P: P2, s: 1}], gap).svg;
 }
-function tmLayout() { tmRibbon(); tmGoTo(tmAct < 0 ? 1 : tmAct, true); tmNearest(); tmSelect(tmAct < 0 ? 1 : tmAct, true); }
+function tmLayout() { tmRibbon(); tmGoTo(tmAct < 0 ? TM_START : tmAct, true); tmNearest(); tmSelect(tmAct < 0 ? TM_START : tmAct, true); }
 
 /* ---------- inner pages: a page for every service and every work, opened over the site ---------- */
 const SVC_IDS = ['ai', 'web', 'apps', 'systems', 'brand'];
