@@ -670,9 +670,9 @@ const WORK = [
   ['tivanka', 'Travel With Tivanka', 'web', ['Website']], ['nestora', 'Nestora', 'web', ['Web store']],
   ['pgf', 'PGF Coach', 'app', ['Android']], ['lavindry', 'LaVindry', 'app', ['Web app']],
   ['ranapathi', 'Ranapathi Docs', 'sys', ['Android']], ['certificate', 'Certificate Studio', 'sys', ['Web']], ['formtoprint', 'Form to Print', 'sys', ['Web']],
-  ['seettu', 'Product Seettu', 'concept', ['Mobile app', 'Concept']], ['kadebook', 'KadeBook', 'concept', ['Mobile app', 'Concept']],
-  ['clinicslot', 'ClinicSlot', 'concept', ['Mobile app', 'Concept']], ['tukride', 'TukRide', 'concept', ['Mobile app', 'Concept']],
-  ['leafestate', 'Leaf & Estate', 'concept', ['Web store', 'Concept']], ['overdue', 'Project Overdue', 'concept', ['Mobile app', 'Concept']]];
+  ['seettu', 'Orbuy', 'concept', ['Mobile app', 'Concept']], ['kadebook', 'Tillwise', 'concept', ['Mobile app', 'Concept']],
+  ['clinicslot', 'Queura', 'concept', ['Mobile app', 'Concept']], ['tukride', 'Ryvo', 'concept', ['Mobile app', 'Concept']],
+  ['leafestate', 'Hillmere', 'concept', ['Web store', 'Concept']], ['overdue', 'Dueline', 'concept', ['Mobile app', 'Concept']]];
 const ICONS = [
   ['sashiranka', 'Sashiranka D. Fernando', 'Founder', 'royal', 'https://sashiranka.me/'],
   ['sanjana', 'Sanjana Deshan', 'Senior software engineer, mobile apps and business systems', 'cream', 'https://sashiranka-live.github.io/Sanjana-Portfolio/'],
@@ -776,11 +776,12 @@ function tlFrame() {
 /* ---------- concepts and brand guides ---------- */
 /* concepts: apps and a web store DEVELOGENZ designed to show what it can build. Names, letters and colours match the launch video; pal is primary, accent, ink, base. */
 const CONCEPT = {
-  seettu: {g: 'S', line: 'Your product. Your turn.', pal: ['#0F7B6C', '#F2B705', '#102030', '#F6F1E7'], fg: '#fff'},
-  kadebook: {g: 'K', line: 'Billing and stock for every shop.', pal: ['#FF5C14', '#2438E8', '#111630', '#FFE3D1'], fg: '#fff', dot: '#111630'},
-  clinicslot: {g: 'C', line: 'Book your doctor. Skip the queue.', pal: ['#2438E8', '#6FD3FF', '#0B0B0C', '#EAF0FF'], fg: '#fff'},
-  tukride: {g: 'T', line: 'Rides and deliveries near you.', pal: ['#FFC400', '#2E7D32', '#111111', '#FFF6CC'], fg: '#111111', dot: '#111111'},
-  leafestate: {g: 'L', line: 'Single-estate tea, delivered.', pal: ['#1B5E20', '#C8A04A', '#0B0B0C', '#F5EFE0'], fg: '#fff'}};
+  seettu: {g: 'O', line: 'Your product. Your turn.', pal: ['#0F7B6C', '#F2B705', '#102030', '#F6F1E7'], fg: '#fff'},
+  kadebook: {g: 'T', line: 'Billing and stock for every shop.', pal: ['#FF5C14', '#2438E8', '#111630', '#FFE3D1'], fg: '#fff', dot: '#111630'},
+  clinicslot: {g: 'Q', line: 'Book your doctor. Skip the queue.', pal: ['#2438E8', '#6FD3FF', '#0B0B0C', '#EAF0FF'], fg: '#fff'},
+  tukride: {g: 'R', line: 'Rides and deliveries near you.', pal: ['#FFC400', '#2E7D32', '#111111', '#FFF6CC'], fg: '#111111', dot: '#111111'},
+  overdue: {g: 'D', line: 'Know who owes what.', pal: ['#932233', '#F2B8C0', '#1B1B1B', '#F6F1EA'], fg: '#fff', dot: '#F6F1EA'},
+  leafestate: {g: 'H', line: 'Single-estate tea, delivered.', pal: ['#1B5E20', '#C8A04A', '#0B0B0C', '#F5EFE0'], fg: '#fff'}};
 const conceptIcon = (k, cls = '') => { const c = CONCEPT[k];
   return `<span class="cic ${cls}" style="--c1:${c.pal[0]};--c2:${c.dot || c.pal[1]};--dot:${c.dot || c.pal[1]};--fg:${c.fg}" aria-hidden="true"><b>${c.g}</b></span>`; };
 /* each project's colours, in the order primary, accent, ink, base. Client colours come from their own logos and apps. */
@@ -792,7 +793,7 @@ const GPAL = {
   ranapathi: [['#E63A33', 'Primary'], ['#8F0204', 'Accent'], ['#000000', 'Ink'], ['#FFFFFF', 'Base']],
   certificate: [['#AE86DF', 'Primary'], ['#E2CBF7', 'Accent'], ['#3A1D63', 'Ink'], ['#FFFFFF', 'Base']],
   formtoprint: [['#BF8B5C', 'Primary'], ['#E8C49F', 'Accent'], ['#3B2614', 'Ink'], ['#F3EDE1', 'Base']],
-  overdue: [['#932233', 'Primary'], ['#3A0108', 'Accent'], ['#1B1B1B', 'Ink'], ['#F6F1EA', 'Base']]};
+};
 for (const k in CONCEPT) GPAL[k] = CONCEPT[k].pal.map((h, i) => [h, ['Primary', 'Accent', 'Ink', 'Base'][i]]);
 // text on a colour: dark ink on light colours, white on dark ones
 const onCol = h => { const n = parseInt(h.slice(1), 16), r = n >> 16, g = n >> 8 & 255, b = n & 255; return (r * 299 + g * 587 + b * 114) / 1000 > 160 ? '#101530' : '#ffffff'; };
@@ -1041,31 +1042,31 @@ const SVC_PAGES = {
 };
 const CASES = {
   seettu: {client: 'Families and friends who save together', kind: 'Concept', platform: 'Android', concept: true,
-    title: 'Product Seettu: a seettu for the things you want to buy.',
-    problem: 'A seettu helps a group save, but buying a fridge, a phone or a bike still means saving alone or paying for credit.',
+    title: 'Orbuy: buy what you want, one turn at a time.',
+    problem: 'A savings circle helps a group save, but buying a fridge, a phone or a bike still means saving alone or paying for credit.',
     solution: 'An app where a group joins for one product. Everyone pays a small amount each month, and each month one member takes the product home, until everyone has theirs.',
     features: [['One group, one product', 'Start a group for a phone, a TV or a bike, with the price and the number of members set up front.'], ['Fair turns', 'Turns are drawn in the app, and everyone sees who is next.'], ['Payments on time', 'Reminders before each monthly payment, and a clear record of who has paid.']],
     stack: ['Android', 'Concept']},
-  kadebook: {client: 'Small shops and kades', kind: 'Concept', platform: 'Android', concept: true,
-    title: 'KadeBook: billing and stock for every shop.',
+  kadebook: {client: 'Small shops and grocers', kind: 'Concept', platform: 'Android', concept: true,
+    title: 'Tillwise: billing and stock for every shop.',
     problem: 'Many small shops still keep bills, stock and credit in a notebook, and the totals are done by hand at closing time.',
     solution: 'A phone app for the counter. It makes the bill, takes the items off the stock count, and keeps the credit book in one place.',
     features: [['Bill at the counter', 'Tap the items, see the total and share the bill on WhatsApp or print it.'], ['Stock that counts itself', 'Every sale updates the stock, and the app warns you when an item runs low.'], ['The credit book, on the phone', 'See who owes what, and mark it off when they pay.']],
     stack: ['Android', 'Bluetooth printer', 'Concept']},
   clinicslot: {client: 'Clinics and channelling centres', kind: 'Concept', platform: 'Android and iPhone', concept: true,
-    title: 'ClinicSlot: book your doctor and skip the queue.',
+    title: 'Queura: book your doctor and skip the queue.',
     problem: 'Patients wait for hours at a clinic without knowing when their number will come up.',
     solution: 'An app where patients book a doctor’s session, get a number, and see the live queue, so they arrive just before their turn.',
     features: [['Book a session', 'Pick the doctor and the day, and get your number straight away.'], ['The live queue', 'See which number the doctor is on, from home.'], ['A reminder to leave', 'The app tells you when it is time to set off.']],
     stack: ['Android', 'iPhone', 'Concept']},
   tukride: {client: 'Riders, drivers and small shops', kind: 'Concept', platform: 'Android and iPhone', concept: true,
-    title: 'TukRide: tuk rides and deliveries near you.',
-    problem: 'Finding a tuk or sending a small parcel across town usually takes a few phone calls.',
-    solution: 'An app that finds the nearest tuk for a ride or a delivery, shows the fare before you go, and lets you follow the trip on the map.',
+    title: 'Ryvo: three-wheeler rides and deliveries near you.',
+    problem: 'Finding a three-wheeler or sending a small parcel across town usually takes a few phone calls.',
+    solution: 'An app that finds the nearest three-wheeler for a ride or a delivery, shows the fare before you go, and lets you follow the trip on the map.',
     features: [['The fare before you go', 'See the price for the trip before you book.'], ['Rides and parcels', 'Book a ride for yourself, or send a parcel with a driver.'], ['Follow the trip', 'Watch the driver on the map and share the trip with family.']],
     stack: ['Android', 'iPhone', 'Maps', 'Concept']},
   leafestate: {client: 'Tea lovers at home and abroad', kind: 'Concept', platform: 'Web store', concept: true,
-    title: 'Leaf & Estate: single-estate tea, delivered.',
+    title: 'Hillmere: single-estate tea, delivered.',
     problem: 'Sri Lankan tea is famous, but buyers rarely know which estate their tea comes from.',
     solution: 'A web store that sells tea by its estate and its elevation, with the story of each estate and gift boxes for any occasion.',
     features: [['Shop by estate', 'Every tea shows its estate, its elevation and how it tastes.'], ['Gift boxes', 'Ready-made boxes and a card with your own message.'], ['How to brew it', 'A short guide with each tea: how much, how hot and how long.']],
@@ -1095,7 +1096,7 @@ const CASES = {
     features: [['Snap the set, get the poster', 'The app cuts out the hands and builds a poster in the studio’s own colours.'], ['One tap, a new look', 'Six layouts, nine colour sets, and sizes for posts and stories, saved straight to the phone.'], ['Bill the set in seconds', 'Add the services and the advance, and the total and balance work themselves out. The invoice goes to the customer as a PDF on WhatsApp.']],
     stack: ['Web app', 'iPhone', 'Cloudflare']},
   overdue: {client: 'Pharmacies, grocers and hardware shops', kind: 'Concept', platform: 'Mobile', video: 'overdue', concept: true,
-    title: 'A payment tracker app concept for shops.',
+    title: 'Dueline: know who owes what.',
     problem: 'Pharmacies, grocers and hardware shops give customers credit, and it is hard to keep track of who owes what.',
     solution: 'A mobile app concept that keeps every customer’s overdue payment in one list, with how late it is, and marks it off when it is paid.',
     features: [['Who owes what', 'Every customer’s overdue amount in one list, with the total at the top.'], ['Days late, at a glance', 'Each payment shows how many days it is overdue.'], ['Reminders, then mark as paid', 'Send reminders to the customers who owe, and mark a payment as paid when it comes in.']],
