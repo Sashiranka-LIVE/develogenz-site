@@ -160,7 +160,10 @@ h2{font:660 76px/1 var(--sf);letter-spacing:-.045em;margin:0 0 50px}
 
 .contact .lead{font-size:22px;margin:-24px 0 34px}
 .row{display:flex;gap:14px;flex-wrap:wrap}
-.note{font-size:14px;color:var(--slate);margin-top:16px;min-height:1.5em}
+.cl{list-style:none;margin:34px 0 0;padding:0;max-width:440px}.cm{margin-top:18px}
+.cl li{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:52px;border-bottom:1px solid var(--line)}
+.cl a{color:inherit;text-decoration:none;display:inline-flex;align-items:center;min-height:44px}.cl a:hover{text-decoration:underline}
+.cn{font-size:18px;font-weight:600;letter-spacing:-.01em}.cm .cn{font-size:16px}.cl .cw{color:var(--royal);font-size:15px;font-weight:600}
 
 footer .sec{padding-top:44px;padding-bottom:50px}
 .foot{display:flex;align-items:center;gap:34px;border-top:1px solid var(--line);padding-top:40px;margin-right:40px}
@@ -294,6 +297,7 @@ html.paged{overflow:hidden}
   .lead{font-size:16px;margin:-14px 0 24px}
   .contact .lead{font-size:17px;margin:-10px 0 26px}
   .row .btn{width:calc(100% - 28px)}
+  .cl{width:calc(100% - 28px)}
   .foot{flex-direction:column;align-items:flex-start;gap:22px;margin-right:16px}
   .foot nav{margin:0;gap:20px;flex-wrap:wrap}
 }
@@ -648,10 +652,19 @@ html.paged{overflow:hidden}
     <h2><span class="mask"><span class="ln">Let's build it<span class="end d-orange">.</span></span></span></h2>
     <p class="lead">Tell us about your business.</p>
     <div class="row">
-      <button class="btn" type="button" data-later>Get a quote <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#nib"/></svg></button>
-      <button class="btn ghost" type="button" data-later>WhatsApp us</button>
+      <a class="btn" href="mailto:shashirankafernando@gmail.com,sashirankafernando@gmail.com?subject=Quote%20request%20for%20DEVELOGENZ">Get a quote <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#nib"/></svg></a>
+      <a class="btn ghost" href="https://wa.me/94765860048?text=Hi%20DEVELOGENZ%2C%20I%27d%20like%20to%20talk%20about%20a%20project." target="_blank" rel="noopener">WhatsApp us</a>
     </div>
-    <p class="note" id="note" aria-live="polite"></p>
+    <ul class="cl" aria-label="Phone and WhatsApp">
+      <li><a class="cn" href="tel:+94765860048">076 586 0048</a><a class="cw" href="https://wa.me/94765860048?text=Hi%20DEVELOGENZ%2C%20I%27d%20like%20to%20talk%20about%20a%20project." target="_blank" rel="noopener" aria-label="WhatsApp 076 586 0048">WhatsApp</a></li>
+      <li><a class="cn" href="tel:+94781674288">078 167 4288</a><a class="cw" href="https://wa.me/94781674288?text=Hi%20DEVELOGENZ%2C%20I%27d%20like%20to%20talk%20about%20a%20project." target="_blank" rel="noopener" aria-label="WhatsApp 078 167 4288">WhatsApp</a></li>
+      <li><a class="cn" href="tel:+94764250917">076 425 0917</a><a class="cw" href="https://wa.me/94764250917?text=Hi%20DEVELOGENZ%2C%20I%27d%20like%20to%20talk%20about%20a%20project." target="_blank" rel="noopener" aria-label="WhatsApp 076 425 0917">WhatsApp</a></li>
+      <li><a class="cn" href="tel:+94764344826">076 434 4826</a><a class="cw" href="https://wa.me/94764344826?text=Hi%20DEVELOGENZ%2C%20I%27d%20like%20to%20talk%20about%20a%20project." target="_blank" rel="noopener" aria-label="WhatsApp 076 434 4826">WhatsApp</a></li>
+    </ul>
+    <ul class="cl cm" aria-label="Email">
+      <li><a class="cn" href="mailto:shashirankafernando@gmail.com">shashirankafernando@gmail.com</a></li>
+      <li><a class="cn" href="mailto:sashirankafernando@gmail.com">sashirankafernando@gmail.com</a></li>
+    </ul>
   </section>
 </main>
 
@@ -1008,11 +1021,6 @@ document.addEventListener('click', e => {
   if (lenis) lenis.scrollTo(el, {offset: off, duration: 1.4});
   else window.scrollTo({top: el.getBoundingClientRect().top + scrollY + off});
 });
-document.querySelectorAll('[data-later]').forEach(b => b.addEventListener('click', () => {
-  document.getElementById('note').textContent = 'Contact details are coming soon.';
-}));
-
-
 const phoneQ = matchMedia('(max-width: 759px)');
 const TM_START = 2; // the carousel opens on Tineesha, as before
 /* ---------- Meet the team: a native swipe carousel; name, role, View Work and dots follow the card that settles in the middle ---------- */
