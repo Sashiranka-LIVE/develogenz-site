@@ -403,6 +403,77 @@ html.paged{overflow:hidden}
 .pin .pv-chips{margin-top:24px}.pin .pv-chips.plain{margin-top:0}.pin .pv-tags{margin-bottom:18px}.pin .pv-live{margin-top:22px}
 .h-apps .svc-hero__shape{width:min(22%,220px);right:36px}
 
+/* ===== Our work: concept icons, the concept badge and every project's brand guide ===== */
+.cic{display:block;container-type:inline-size;aspect-ratio:1;border-radius:23%;overflow:hidden;color:var(--fg);
+  background:linear-gradient(135deg,var(--c1) 30%,color-mix(in srgb,var(--c1) 45%,var(--c2)))}
+.cic:not(.work__logo){position:relative}
+.cic::after{content:'';position:absolute;left:62%;top:12%;width:24%;height:24%;border-radius:50%;background:var(--dot)}
+.cic b{position:absolute;left:20%;top:50%;transform:translateY(-52%);font:800 62cqw/1 var(--sf);letter-spacing:-.02em}
+.cbadge{position:absolute;z-index:1;top:calc(1.5*var(--u));right:calc(1.5*var(--u));font:600 12.5px/1 var(--sf);letter-spacing:-.01em;color:var(--ink);
+  background:#fffdf8d9;border-radius:99px;padding:6px 11px;box-shadow:-2px -2px 5px #ffffffb3,2px 3px 7px color-mix(in srgb,var(--lift) 55%,transparent)}
+.pv-tags span.is-c{color:var(--royal);border-color:color-mix(in srgb,var(--royal) 40%,#fff)}
+.pv-cnote{margin-top:16px!important;font-size:15px;color:var(--slate)}
+.pv-acts{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px!important}.pv-acts .btn{height:48px;padding:0 24px;font-size:15px}
+.vid.is-hero{aspect-ratio:auto;background:none}
+.bhero{display:flex;align-items:center;gap:clamp(20px,4vw,48px);min-height:340px;padding:clamp(28px,5vw,64px);border-radius:24px;color:var(--fg);
+  background:radial-gradient(120% 120% at 85% 10%,color-mix(in srgb,var(--c2) 55%,var(--c1)),var(--c1) 60%)}
+.bh-ic{flex:none;width:clamp(110px,16vw,180px);box-shadow:0 18px 40px #0000004d,inset 0 0 0 1px #ffffff2e}
+.bhero div b{display:block;font:700 clamp(34px,5vw,64px)/1.02 var(--sf);letter-spacing:-.045em}
+.bhero div span{display:block;margin-top:10px;font:500 clamp(17px,1.8vw,22px)/1.35 var(--sf);letter-spacing:-.015em;opacity:.86}
+.bguide{margin-top:96px;scroll-margin-top:24px}
+.bg-t{font:680 clamp(34px,4.4vw,56px)/1.04 var(--sf);letter-spacing:-.045em;margin:0}
+.bg-s{margin-top:10px!important;color:var(--slate);font-size:17px}
+.bg-grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:14px;margin-top:30px}
+.bg-card{grid-column:span 3;border-radius:26px;padding:26px;background:linear-gradient(140deg,#fffdf8,#f3f4f8);
+  box-shadow:-6px -6px 14px #fff,7px 9px 20px #b6bccf59,inset 1px 1px 1px #fff}
+.bg-col{grid-column:1/-1}
+.bg-l{font-size:14px;font-weight:600;color:var(--slate);margin-bottom:16px!important}
+.bg-n{margin-top:12px!important;font-size:13.5px;line-height:1.45;color:var(--slate)}
+.bg-on{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.bg-on>span{display:grid;place-items:center;aspect-ratio:4/3;border-radius:18px}
+.bg-on .lite{background:#fff;box-shadow:inset 0 0 0 1px var(--line)}.bg-on .dark{background:var(--bi)}
+.bg-mk{display:block;width:44%;aspect-ratio:1;border-radius:23%;overflow:hidden;box-shadow:0 6px 16px #0000002e}
+.bg-mk.bare{box-shadow:none;border-radius:0;width:52%}
+.bg-mk.real img{display:block;width:100%;height:100%;object-fit:contain}.bg-mk.wide{width:72%;aspect-ratio:16/10;border-radius:12px}.bg-mk.wide img{padding:6%}
+.bg-sizes{display:flex;align-items:flex-end;gap:18px;min-height:96px}
+.bg-ic{display:block;flex:none;width:96px;height:96px;border-radius:23%;object-fit:cover;box-shadow:-3px -3px 7px #fff,4px 6px 14px #8c93ab59}
+.bg-sizes .bg-ic:nth-child(2){width:64px;height:64px}.bg-sizes .bg-ic:nth-child(3){width:40px;height:40px}
+.bg-home{display:inline-flex!important;flex-direction:column;align-items:center;gap:8px;margin-top:18px!important;padding:18px 22px;border-radius:18px;
+  background:linear-gradient(160deg,var(--bi),color-mix(in srgb,var(--bp) 55%,#000))}
+.bg-home .bg-ic{width:60px;height:60px;box-shadow:0 6px 14px #00000059}
+.bg-home span{font:500 12.5px/1.1 var(--sf);color:#fff;letter-spacing:-.01em;max-width:9em;text-align:center}
+.bg-sw{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.sw{display:flex;flex-direction:column;align-items:flex-start;gap:2px;padding:8px 8px 14px;border:0;border-radius:20px;text-align:left;cursor:pointer;color:var(--ink);
+  font:inherit;-webkit-tap-highlight-color:transparent;background:linear-gradient(145deg,#fff,#f6f4ee);
+  box-shadow:-4px -4px 10px #fff,5px 7px 14px #b6bccf66,inset 1px 1px 1px #fff;transition:transform .45s var(--spring),box-shadow .3s}
+.sw i{display:block;align-self:stretch;aspect-ratio:16/10;border-radius:14px;background:var(--s);box-shadow:inset 0 0 0 1px #0b0b0c14;margin-bottom:10px}
+.sw b{padding:0 6px;font:620 15.5px/1.2 var(--sf);letter-spacing:-.015em}
+.sw span{padding:0 6px;font:500 13.5px/1.3 var(--sf);color:var(--slate);font-variant-numeric:tabular-nums;letter-spacing:.01em}
+.sw:is(.pressed,:active){transform:scale(.965);transition-duration:.08s;box-shadow:-1px -1px 3px #fff,1px 1px 3px #b6bccf66,inset 2px 3px 7px #b6bccf80}
+.bg-tw{display:flex;align-items:center;gap:20px}
+.bg-aa{font:700 92px/1 var(--sf);letter-spacing:-.05em;color:var(--bi)}
+.bg-fn{font:650 24px/1.1 var(--sf);letter-spacing:-.03em}
+.bg-sc{list-style:none;margin:18px 0 0;padding:0;display:grid;gap:12px}
+.bg-sc li{display:grid;gap:2px;padding-top:12px;border-top:1px solid var(--line)}
+.bg-sc span{font-size:12.5px;color:var(--slate)}
+.bg-sc b{font-family:var(--sf);color:var(--ink)}.bg-sc .d{font-size:30px;font-weight:700;letter-spacing:-.04em;line-height:1.1}
+.bg-sc .t{font-size:19px;font-weight:600;letter-spacing:-.02em;line-height:1.25}.bg-sc .r{font-size:16px;font-weight:400;line-height:1.45}
+.bg-btns{display:flex;flex-wrap:wrap;gap:12px}
+.bg-btns .btn{height:48px;padding:0 22px;font-size:15px;cursor:default}
+.btn.bgb{--face:var(--bp);--face2:color-mix(in srgb,var(--bp) 80%,#000);--shine:color-mix(in srgb,var(--bp) 50%,#fff);--lift:color-mix(in srgb,var(--bp) 50%,transparent);
+  --on:var(--bpf);--in:color-mix(in srgb,var(--bp) 82%,#000);--deep:color-mix(in srgb,var(--bp) 45%,#000);--glint:color-mix(in srgb,var(--bp) 65%,#fff);
+  box-shadow:-.2em -.2em .6em #fff,.3em .38em .8em var(--lift),inset 1px 1px 1px var(--shine)}
+.btn.bgb:is(.pressed,:active){color:var(--bpf)}
+.bg-mini.svc{grid-column:auto;width:100%;min-height:200px;margin-top:18px;padding:20px;border-radius:22px}
+.bg-mini.svc h3{font-size:22px}.bg-mini.svc p{font-size:15px}
+@media(max-width:900px){
+  .cbadge{top:12px;right:12px;font-size:11.5px;padding:5px 9px}
+  .bg-grid{grid-template-columns:1fr;gap:12px}.bg-card{grid-column:auto;padding:20px;border-radius:22px}
+  .bg-sw{grid-template-columns:1fr 1fr;gap:10px}
+  .bhero{min-height:0;flex-direction:column;align-items:flex-start;padding:28px 24px}
+  .bg-aa{font-size:72px}.bg-sc .d{font-size:26px}
+}
+
 /* phones and small tablets: cards two to a row, an odd one out takes the whole row */
 @media(max-width:900px){
   .svcs,.pv-works.svcs{grid-template-columns:1fr 1fr;gap:10px}
@@ -518,9 +589,9 @@ html.paged{overflow:hidden}
   </section>
 
   <section class="sec" id="recent">
-    <div class="rk-head"><h2 class="dt"><span class="mask"><span class="ln">Recent work<span class="end d-orange">.</span></span></span></h2>
-      <div class="chips" id="rkTabs" role="group" aria-label="Filter work"><button class="chip" type="button" data-f="all" aria-pressed="true">All</button><button class="chip" type="button" data-f="web" aria-pressed="false">Websites</button><button class="chip" type="button" data-f="app" aria-pressed="false">Apps</button><button class="chip" type="button" data-f="tool" aria-pressed="false">Tools</button></div></div>
-    <div class="svcs" id="works" role="group" aria-label="Recent work"></div>
+    <div class="rk-head"><h2 class="dt"><span class="mask"><span class="ln">Our work<span class="end d-orange">.</span></span></span></h2>
+      <div class="chips" id="rkTabs" role="group" aria-label="Filter work"><button class="chip" type="button" data-f="all" aria-pressed="true">All</button><button class="chip" type="button" data-f="web" aria-pressed="false">Websites &amp; web stores</button><button class="chip" type="button" data-f="app" aria-pressed="false">Mobile apps</button><button class="chip" type="button" data-f="sys" aria-pressed="false">Business systems</button><button class="chip" type="button" data-f="concept" aria-pressed="false">Concepts</button></div></div>
+    <div class="svcs" id="works" role="group" aria-label="Our work"></div>
   </section>
 
   <section class="sec" id="process">
@@ -596,10 +667,12 @@ const STEPS = [
   ['Support', 'Updated, hosted, running.']];
 const CATS = [['Websites', C.ember], ['Mobile apps', C.royal], ['Business systems', C.cream]];
 const WORK = [
-  ['tivanka', 'Travel With Tivanka', 0, ['Website']], ['nestora', 'Nestora', 0, ['Web store']],
-  ['pgf', 'PGF Coach', 1, ['Android']], ['overdue', 'Project Overdue', 1, ['Mobile', 'Concept']],
-  ['ranapathi', 'Ranapathi Docs', 2, ['Android']], ['lavindry', 'LaVindry', 2, ['Web app']],
-  ['formtoprint', 'Form to Print', 2, ['Web']], ['certificate', 'Certificate Studio', 2, ['Web']]];
+  ['tivanka', 'Travel With Tivanka', 'web', ['Website']], ['nestora', 'Nestora', 'web', ['Web store']],
+  ['pgf', 'PGF Coach', 'app', ['Android']], ['lavindry', 'LaVindry', 'app', ['Web app']],
+  ['ranapathi', 'Ranapathi Docs', 'sys', ['Android']], ['certificate', 'Certificate Studio', 'sys', ['Web']], ['formtoprint', 'Form to Print', 'sys', ['Web']],
+  ['seettu', 'Product Seettu', 'concept', ['Mobile app', 'Concept']], ['kadebook', 'KadeBook', 'concept', ['Mobile app', 'Concept']],
+  ['clinicslot', 'ClinicSlot', 'concept', ['Mobile app', 'Concept']], ['tukride', 'TukRide', 'concept', ['Mobile app', 'Concept']],
+  ['leafestate', 'Leaf & Estate', 'concept', ['Web store', 'Concept']], ['overdue', 'Project Overdue', 'concept', ['Mobile app', 'Concept']]];
 const ICONS = [
   ['sashiranka', 'Sashiranka D. Fernando', 'Founder', 'royal', 'https://sashiranka.me/'],
   ['sanjana', 'Sanjana Deshan', 'Senior software engineer, mobile apps and business systems', 'cream', 'https://sashiranka-live.github.io/Sanjana-Portfolio/'],
@@ -700,16 +773,64 @@ function tlFrame() {
   tl.p = p; tl.rv.setAttribute('stroke-dashoffset', String(1 - p));
   if (started) tl.rows.forEach((li, i) => { if (p >= tl.fr[i] - .002) li.classList.add('on'); });
 }
+/* ---------- concepts and brand guides ---------- */
+/* concepts: apps and a web store DEVELOGENZ designed to show what it can build. Names, letters and colours match the launch video; pal is primary, accent, ink, base. */
+const CONCEPT = {
+  seettu: {g: 'S', line: 'Your product. Your turn.', pal: ['#0F7B6C', '#F2B705', '#102030', '#F6F1E7'], fg: '#fff'},
+  kadebook: {g: 'K', line: 'Billing and stock for every shop.', pal: ['#FF5C14', '#2438E8', '#111630', '#FFE3D1'], fg: '#fff', dot: '#111630'},
+  clinicslot: {g: 'C', line: 'Book your doctor. Skip the queue.', pal: ['#2438E8', '#6FD3FF', '#0B0B0C', '#EAF0FF'], fg: '#fff'},
+  tukride: {g: 'T', line: 'Rides and deliveries near you.', pal: ['#FFC400', '#2E7D32', '#111111', '#FFF6CC'], fg: '#111111', dot: '#111111'},
+  leafestate: {g: 'L', line: 'Single-estate tea, delivered.', pal: ['#1B5E20', '#C8A04A', '#0B0B0C', '#F5EFE0'], fg: '#fff'}};
+const conceptIcon = (k, cls = '') => { const c = CONCEPT[k];
+  return `<span class="cic ${cls}" style="--c1:${c.pal[0]};--c2:${c.dot || c.pal[1]};--dot:${c.dot || c.pal[1]};--fg:${c.fg}" aria-hidden="true"><b>${c.g}</b></span>`; };
+/* each project's colours, in the order primary, accent, ink, base. Client colours come from their own logos and apps. */
+const GPAL = {
+  tivanka: [['#62B9A1', 'Primary'], ['#C4F3E2', 'Accent'], ['#0F3B33', 'Ink'], ['#000000', 'Logo']],
+  nestora: [['#29345C', 'Primary'], ['#54BCB3', 'Accent'], ['#013640', 'Ink'], ['#FFFFFF', 'Base']],
+  pgf: [['#FFDC2E', 'Primary'], ['#F0B400', 'Accent'], ['#121212', 'Ink'], ['#FFFFFF', 'Base']],
+  lavindry: [['#DF879E', 'Primary'], ['#FCC9D6', 'Accent'], ['#6B1A2A', 'Ink'], ['#FFFFFF', 'Base']],
+  ranapathi: [['#E63A33', 'Primary'], ['#8F0204', 'Accent'], ['#000000', 'Ink'], ['#FFFFFF', 'Base']],
+  certificate: [['#AE86DF', 'Primary'], ['#E2CBF7', 'Accent'], ['#3A1D63', 'Ink'], ['#FFFFFF', 'Base']],
+  formtoprint: [['#BF8B5C', 'Primary'], ['#E8C49F', 'Accent'], ['#3B2614', 'Ink'], ['#F3EDE1', 'Base']],
+  overdue: [['#932233', 'Primary'], ['#3A0108', 'Accent'], ['#1B1B1B', 'Ink'], ['#F6F1EA', 'Base']]};
+for (const k in CONCEPT) GPAL[k] = CONCEPT[k].pal.map((h, i) => [h, ['Primary', 'Accent', 'Ink', 'Base'][i]]);
+// text on a colour: dark ink on light colours, white on dark ones
+const onCol = h => { const n = parseInt(h.slice(1), 16), r = n >> 16, g = n >> 8 & 255, b = n & 255; return (r * 299 + g * 587 + b * 114) / 1000 > 160 ? '#101530' : '#ffffff'; };
+// the logo as it sits on a tile: a client's real mark, or the concept's icon
+const markTile = k => {
+  if (CONCEPT[k]) return conceptIcon(k, 'bg-mk');
+  const [src, bg, w] = REAL[k]; return `<span class="bg-mk real${w ? ' wide' : ''}${bg === 'transparent' ? ' bare' : ''}" style="background:${bg}"><img src="${src}" alt="" width="256" height="256" loading="lazy"></span>`; };
+function brandGuide(k) {
+  const w = WORK.find(x => x[0] === k), n = w[1], pal = GPAL[k], cc = w[2] === 'concept', p = pal[0][0], pf = onCol(p);
+  const isApp = /Mobile|Android|app/i.test(w[3].join(' ')) && !/Web store|Website/.test(w[3].join(' '));
+  const icon = CONCEPT[k] ? conceptIcon(k, 'bg-ic') : `<img class="bg-ic" src="img/soft/ic-${k}.webp" alt="" width="400" height="400" loading="lazy">`;
+  const sub = cc ? `Logo, colours, type and buttons for the ${esc(n)} concept, in one guide.` : `Logo, colours, type and buttons for ${esc(n)}, in one guide.`;
+  return `<section class="pv-sec bguide" id="brand-guide" style="--bp:${p};--bpf:${pf};--ba:${pal[1][0]};--bi:${pal[2][0]}">
+    <div class="bg-head"><p class="pv-k">Brand guide</p><h2 class="bg-t">${esc(n)}</h2><p class="bg-s">${sub}</p></div>
+    <div class="bg-grid">
+      <div class="bg-card bg-logo"><p class="bg-l">Logo</p><div class="bg-on"><span class="lite">${markTile(k)}</span><span class="dark">${markTile(k)}</span></div><p class="bg-n">Keep clear space around the mark, at least a quarter of its width.</p></div>
+      <div class="bg-card bg-app"><p class="bg-l">${isApp ? 'App icon' : 'Icon'}</p><div class="bg-sizes">${icon}${icon}${icon}</div><p class="bg-home">${icon}<span>${esc(n)}</span></p></div>
+      <div class="bg-card bg-col"><p class="bg-l">Colours</p><div class="bg-sw">${pal.map(([h, r]) => `<button class="sw" type="button" data-hex="${h}" style="--s:${h}" aria-label="${r} ${h}, copy"><i></i><b>${r}</b><span>${h}</span></button>`).join('')}</div><p class="bg-n">Tap a colour to copy it.</p></div>
+      <div class="bg-card bg-type"><p class="bg-l">Type</p><div class="bg-tw"><b class="bg-aa">Aa</b><div><p class="bg-fn">SF Pro</p><p class="bg-n">Inter on devices without SF Pro.</p></div></div>
+        <ul class="bg-sc"><li><span>Display, bold</span><b class="d">${esc(n)}</b></li><li><span>Title, semibold</span><b class="t">${esc(CONCEPT[k] ? CONCEPT[k].line : WDESC[k])}</b></li><li><span>Body, regular</span><b class="r">The quick brown fox jumps over the lazy dog.</b></li></ul></div>
+      <div class="bg-card bg-ui"><p class="bg-l">Buttons and cards</p><div class="bg-btns"><span class="btn bgb" role="presentation">Get started ${NIB}</span><span class="btn ghost bgg" role="presentation">Learn more</span></div>
+        <div class="svc bg-mini" style="--tint:color-mix(in srgb,${p} 30%,#fff);--tile:${p};--on:${pf};--arrow:${pal[2][0]};--lift:color-mix(in srgb,${pal[2][0]} 45%,#fff)"><span class="svc__icon" style="color:${pf}">${softIcon(WLOOK[k]).replace(/^<span class="svc__icon">|<\/span>$/g, '')}</span><h3>${esc(n)}</h3><p>${esc(WDESC[k])}</p><span class="svc__go">${NIB}</span></div></div>
+    </div></section>`;
+}
 const APPICON = {"tivanka": ["#c4f3e2", "#62b9a1", "#0f3b33", "f", "M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5z"], "nestora": ["#2f7377", "#013640", "#ffffff", "s", "M5 8h14l-1 12H6L5 8z M9 8V6.5a3 3 0 0 1 6 0V8"], "pgf": ["#ffdc2e", "#f0b400", "#121212", "f", "M3.5 18l4-12h3l-4 12z M9.5 18l4-12h3l-4 12z M15.5 18l4-12h3l-4 12z"], "overdue": ["#932233", "#3a0108", "#ffffff", "s", "M12 3.5a8.5 8.5 0 1 0 0 17 8.5 8.5 0 0 0 0-17z M12 7.5V12l3 2"], "ranapathi": ["#e63a33", "#8f0204", "#ffffff", "f", "M22.7 19l-9.1-9.1c.9-2.3.4-5-1.5-6.9-2-2-5-2.4-7.4-1.3L9 6 6 9 1.6 4.7C.4 7.1.9 10.1 2.9 12.1c1.9 1.9 4.6 2.4 6.9 1.5l9.1 9.1c.4.4 1 .4 1.4 0l2.3-2.3c.5-.4.5-1.1.1-1.4z"], "lavindry": ["#fcc9d6", "#df879e", "#6b1a2a", "f", "M12 2c.6 4.8 2.6 7.6 8 10-5.4 2.4-7.4 5.2-8 10-.6-4.8-2.6-7.6-8-10 5.4-2.4 7.4-5.2 8-10z"], "formtoprint": ["#e8c49f", "#bf8b5c", "#3b2614", "s", "M7 9V4h10v5 M6 18H4.5A1.5 1.5 0 0 1 3 16.5v-6A1.5 1.5 0 0 1 4.5 9h15a1.5 1.5 0 0 1 1.5 1.5v6a1.5 1.5 0 0 1-1.5 1.5H18 M7 14h10v6H7z"], "certificate": ["#e2cbf7", "#ae86df", "#3a1d63", "f", "M12 3L1 9l11 6 9-4.9V17h2V9L12 3z M5 13.2v4L12 21l7-3.8v-4L12 17l-7-3.8z"]};
 const REAL = {tivanka: ['img/ic-tivanka.svg', '#000'], nestora: ['img/ic-nestora.svg', '#29345c'], pgf: ['img/ic-pgf.webp', 'transparent'], overdue: ['img/ic-overdue.svg', '#f6f1ea'], lavindry: ['img/ic-lavindry.webp', 'transparent'], ranapathi: ['img/ic-ranapathi.webp', '#000'], formtoprint: ['img/ic-formtoprint.webp', '#f3ede1'], certificate: ['img/ic-certificate.webp', '#fff', 'wide']};
-const WDESC = {tivanka: 'Travel website', nestora: 'Home appliance store', pgf: 'Fitness app', overdue: 'Payment tracker', ranapathi: 'Workshop app', lavindry: 'Nail studio app', formtoprint: 'Business documents', certificate: 'College certificates'};
+const WDESC = {seettu: 'Group buying app', kadebook: 'Shop billing app', clinicslot: 'Doctor booking app', tukride: 'Ride and delivery app', leafestate: 'Tea web store', tivanka: 'Travel website', nestora: 'Home appliance store', pgf: 'Fitness app', overdue: 'Payment tracker', ranapathi: 'Workshop app', lavindry: 'Nail studio app', formtoprint: 'Business documents', certificate: 'College certificates'};
 const appIcon = k => {
   if (REAL[k]) { const [src, bg, w] = REAL[k]; return `<span class="ic real${w ? ' wide' : ''}" style="background:${bg}"><img src="${src}" alt="" width="256" height="256" loading="lazy"></span>`; }
   const [c1, c2, fg, m, d] = APPICON[k]; return `<span class="ic" style="--c1:${c1};--c2:${c2};--fg:${fg}"><svg viewBox="0 0 24 24" class="${m}" aria-hidden="true"><path d="${d}"/></svg></span>`; };
-const WTAB = {tivanka: 'web', nestora: 'web', pgf: 'app', overdue: 'app', ranapathi: 'app', lavindry: 'app', formtoprint: 'tool', certificate: 'tool'};
-const WLOOK = {tivanka: 'web', nestora: 'store', pgf: 'apps', overdue: 'apps', ranapathi: 'apps', lavindry: 'systems', formtoprint: 'systems', certificate: 'systems'};
-const workCard = (k, over = '') => { const n = WORK.find(x => x[0] === k)[1];
-  return `<a class="svc work t-${LOOK[WLOOK[k]][0]}" href="#work-${k}" data-f="${WTAB[k]}"><img class="work__logo" src="img/soft/ic-${k}.webp" alt="" width="400" height="400" decoding="async">${over || softIcon(WLOOK[k])}<h3>${esc(n)}</h3><p>${esc(WDESC[k])}</p><span class="svc__go">${NIB}</span></a>`; };
+const WTAB = Object.fromEntries(WORK.map(w => [w[0], w[2]]));
+const WLOOK = {tivanka: 'web', nestora: 'store', pgf: 'apps', overdue: 'apps', ranapathi: 'apps', lavindry: 'systems', formtoprint: 'systems', certificate: 'systems',
+  seettu: 'apps', kadebook: 'systems', clinicslot: 'apps', tukride: 'apps', leafestate: 'store'};
+/* concept tints, so a row of concepts doesn't read as one colour */
+const WTINT = {seettu: 'sky', kadebook: 'peach', clinicslot: 'sky', tukride: 'bone', leafestate: 'peach', overdue: 'bone'};
+const workCard = (k, over = '') => { const w = WORK.find(x => x[0] === k), n = w[1], cc = w[2] === 'concept';
+  const logo = CONCEPT[k] ? conceptIcon(k, 'work__logo') : `<img class="work__logo" src="img/soft/ic-${k}.webp" alt="" width="400" height="400" decoding="async">`;
+  return `<a class="svc work t-${WTINT[k] || LOOK[WLOOK[k]][0]}" href="#work-${k}" data-f="${WTAB[k]}">${logo}${cc ? '<span class="cbadge">Concept</span>' : ''}${over || softIcon(WLOOK[k])}<h3>${esc(n)}</h3><p>${esc(WDESC[k])}</p><span class="svc__go">${NIB}</span></a>`; };
 // rows always fill: wide cards (two to a row) make up whatever three to a row would leave over; on phones an odd first card takes the row
 function layCards(cards) {
   const on = cards.filter(c => !c.hidden), wide = {0: 0, 1: 4, 2: 2}[on.length % 3];
@@ -919,6 +1040,36 @@ const SVC_PAGES = {
       ['One identity', 'Every piece delivered together, so everything looks like the same business.']], works: ['pgf', 'lavindry']},
 };
 const CASES = {
+  seettu: {client: 'Families and friends who save together', kind: 'Concept', platform: 'Android', concept: true,
+    title: 'Product Seettu: a seettu for the things you want to buy.',
+    problem: 'A seettu helps a group save, but buying a fridge, a phone or a bike still means saving alone or paying for credit.',
+    solution: 'An app where a group joins for one product. Everyone pays a small amount each month, and each month one member takes the product home, until everyone has theirs.',
+    features: [['One group, one product', 'Start a group for a phone, a TV or a bike, with the price and the number of members set up front.'], ['Fair turns', 'Turns are drawn in the app, and everyone sees who is next.'], ['Payments on time', 'Reminders before each monthly payment, and a clear record of who has paid.']],
+    stack: ['Android', 'Concept']},
+  kadebook: {client: 'Small shops and kades', kind: 'Concept', platform: 'Android', concept: true,
+    title: 'KadeBook: billing and stock for every shop.',
+    problem: 'Many small shops still keep bills, stock and credit in a notebook, and the totals are done by hand at closing time.',
+    solution: 'A phone app for the counter. It makes the bill, takes the items off the stock count, and keeps the credit book in one place.',
+    features: [['Bill at the counter', 'Tap the items, see the total and share the bill on WhatsApp or print it.'], ['Stock that counts itself', 'Every sale updates the stock, and the app warns you when an item runs low.'], ['The credit book, on the phone', 'See who owes what, and mark it off when they pay.']],
+    stack: ['Android', 'Bluetooth printer', 'Concept']},
+  clinicslot: {client: 'Clinics and channelling centres', kind: 'Concept', platform: 'Android and iPhone', concept: true,
+    title: 'ClinicSlot: book your doctor and skip the queue.',
+    problem: 'Patients wait for hours at a clinic without knowing when their number will come up.',
+    solution: 'An app where patients book a doctor’s session, get a number, and see the live queue, so they arrive just before their turn.',
+    features: [['Book a session', 'Pick the doctor and the day, and get your number straight away.'], ['The live queue', 'See which number the doctor is on, from home.'], ['A reminder to leave', 'The app tells you when it is time to set off.']],
+    stack: ['Android', 'iPhone', 'Concept']},
+  tukride: {client: 'Riders, drivers and small shops', kind: 'Concept', platform: 'Android and iPhone', concept: true,
+    title: 'TukRide: tuk rides and deliveries near you.',
+    problem: 'Finding a tuk or sending a small parcel across town usually takes a few phone calls.',
+    solution: 'An app that finds the nearest tuk for a ride or a delivery, shows the fare before you go, and lets you follow the trip on the map.',
+    features: [['The fare before you go', 'See the price for the trip before you book.'], ['Rides and parcels', 'Book a ride for yourself, or send a parcel with a driver.'], ['Follow the trip', 'Watch the driver on the map and share the trip with family.']],
+    stack: ['Android', 'iPhone', 'Maps', 'Concept']},
+  leafestate: {client: 'Tea lovers at home and abroad', kind: 'Concept', platform: 'Web store', concept: true,
+    title: 'Leaf & Estate: single-estate tea, delivered.',
+    problem: 'Sri Lankan tea is famous, but buyers rarely know which estate their tea comes from.',
+    solution: 'A web store that sells tea by its estate and its elevation, with the story of each estate and gift boxes for any occasion.',
+    features: [['Shop by estate', 'Every tea shows its estate, its elevation and how it tastes.'], ['Gift boxes', 'Ready-made boxes and a card with your own message.'], ['How to brew it', 'A short guide with each tea: how much, how hot and how long.']],
+    stack: ['Web store', 'Online payments', 'Concept']},
   pgf: {client: 'Power Globe Fitness', kind: 'Gym', platform: 'Android', video: 'pgf',
     title: 'Workout schedules for Power Globe Fitness, made in minutes.',
     problem: 'Every member’s workout plan was written by hand, in the coach’s notebook.',
@@ -943,7 +1094,7 @@ const CASES = {
     solution: 'A web app made to run on the studio’s own iPhone. A photo of the finished set becomes a poster in the studio’s colours, and the bill becomes a PDF invoice.',
     features: [['Snap the set, get the poster', 'The app cuts out the hands and builds a poster in the studio’s own colours.'], ['One tap, a new look', 'Six layouts, nine colour sets, and sizes for posts and stories, saved straight to the phone.'], ['Bill the set in seconds', 'Add the services and the advance, and the total and balance work themselves out. The invoice goes to the customer as a PDF on WhatsApp.']],
     stack: ['Web app', 'iPhone', 'Cloudflare']},
-  overdue: {client: 'Pharmacies, grocers and hardware shops', kind: 'Concept', platform: 'Mobile', video: 'overdue',
+  overdue: {client: 'Pharmacies, grocers and hardware shops', kind: 'Concept', platform: 'Mobile', video: 'overdue', concept: true,
     title: 'A payment tracker app concept for shops.',
     problem: 'Pharmacies, grocers and hardware shops give customers credit, and it is hard to keep track of who owes what.',
     solution: 'A mobile app concept that keeps every customer’s overdue payment in one list, with how late it is, and marks it off when it is paid.',
@@ -979,25 +1130,30 @@ function svcPage(id) {
     <section class="pv-cta"><b>Talk to us about ${esc(n.replace(/&/g, 'and').toLowerCase())}.</b><a class="btn" href="#contact" data-close>Get a quote ${NIB}</a></section>`;
 }
 function workPage(k) {
-  const w = WORK.find(x => x[0] === k), cs = CASES[k], i = WORK.indexOf(w), nx = WORK[(i + 1) % WORK.length];
-  const vid = cs.video ? `<video src="video/${cs.video}.mp4" poster="video/${cs.video}-poster.webp" controls playsinline muted loop preload="none" aria-label="${esc(w[1])} preview"></video>`
+  const w = WORK.find(x => x[0] === k), cs = CASES[k], i = WORK.indexOf(w), nx = WORK[(i + 1) % WORK.length], cc = !!cs.concept;
+  const vid = CONCEPT[k] ? `<div class="bhero" style="--c1:${CONCEPT[k].pal[0]};--c2:${CONCEPT[k].dot || CONCEPT[k].pal[1]};--fg:${CONCEPT[k].fg}">${conceptIcon(k, 'bh-ic')}<div><b>${esc(w[1])}</b><span>${esc(CONCEPT[k].line)}</span></div></div>`
+    : cs.video ? `<video src="video/${cs.video}.mp4" poster="video/${cs.video}-poster.webp" controls playsinline muted loop preload="none" aria-label="${esc(w[1])} preview"></video>`
     : `<div class="soon"><img src="img/w-${k}.webp" alt="${esc(w[1])}" width="800" height="800"><span>Video coming soon</span></div>`;
-  return `<div><p class="pv-tags">${w[3].map(t => `<span>${esc(t)}</span>`).join('')}</p><h1 class="case">${esc(cs.title)}</h1>
-    <dl class="pv-facts"><div><dt>Client</dt><dd>${esc(cs.client)}</dd></div><div><dt>Platform</dt><dd>${esc(cs.platform)}</dd></div></dl></div>
-    <div class="vid">${vid}</div>
-    <section class="pv-sec pv-two"><div><p class="pv-k">The problem</p><p>${esc(cs.problem)}</p></div><div><p class="pv-k">What we built</p><p>${esc(cs.solution)}</p></div></section>
+  return `<div><p class="pv-tags">${w[3].map(t => `<span${t === 'Concept' ? ' class="is-c"' : ''}>${esc(t)}</span>`).join('')}</p><h1 class="case">${esc(cs.title)}</h1>
+    <dl class="pv-facts"><div><dt>${cc ? 'Made for' : 'Client'}</dt><dd>${esc(cs.client)}</dd></div><div><dt>Platform</dt><dd>${esc(cs.platform)}</dd></div>${cc ? '<div><dt>Type</dt><dd>Concept by DEVELOGENZ</dd></div>' : ''}</dl>
+    ${cc ? '<p class="pv-cnote">A concept we designed to show what we can build. It is not a client project.</p>' : ''}
+    <p class="pv-acts"><button class="btn ghost" type="button" data-guide>View brand guide ${NIB}</button>${cs.live ? `<a class="btn ghost" href="${cs.live[1]}" target="_blank" rel="noopener">Visit ${esc(cs.live[0])} ${NIB}</a>` : ''}</p></div>
+    <div class="vid${CONCEPT[k] ? ' is-hero' : ''}">${vid}</div>
+    <section class="pv-sec pv-two"><div><p class="pv-k">${cc ? 'The idea' : 'The problem'}</p><p>${esc(cs.problem)}</p></div><div><p class="pv-k">${cc ? 'What it would do' : 'What we built'}</p><p>${esc(cs.solution)}</p></div></section>
     <section class="pv-sec"><p class="pv-k">Key features</p><ul class="pv-grid${cs.features.length % 3 ? '' : ' g3'}">${cs.features.map(([a, b]) => `<li><b>${esc(a)}</b><p>${esc(b)}</p></li>`).join('')}</ul></section>
-    <section class="pv-sec"><p class="pv-k">Built with</p><p class="pv-chips plain">${cs.stack.map(t => `<span>${esc(t)}</span>`).join('')}</p>
-    ${cs.live ? `<p class="pv-live"><a class="btn ghost" href="${cs.live[1]}" target="_blank" rel="noopener">Visit ${esc(cs.live[0])} ${NIB}</a></p>` : ''}</section>
+    <section class="pv-sec"><p class="pv-k">${cc ? 'Made for' : 'Built with'}</p><p class="pv-chips plain">${cs.stack.map(t => `<span>${esc(t)}</span>`).join('')}</p></section>
+    ${brandGuide(k)}
+    ${cc ? `<section class="pv-cta"><b>Want ${/Web store/.test(w[3][0]) ? 'a web store' : 'an app'} like ${esc(w[1])}?</b><a class="btn" href="#contact" data-close>Get a quote ${NIB}</a></section>` : ''}
     <section class="pv-next">${workCard(nx[0], '<small>Next project</small>')}</section>`;
 }
 function openPage(id) {
   const [kind, key] = [id.slice(0, id.indexOf('-')), id.slice(id.indexOf('-') + 1)];
   if (kind === 'svc' && SVC_PAGES[key]) pageIn.innerHTML = svcPage(key);
-  else if (kind === 'work' && CASES[key]) pageIn.innerHTML = workPage(key);
+  else if ((kind === 'work' || kind === 'guide') && CASES[key]) pageIn.innerHTML = workPage(key);
   else return false;
   layCards([...pageIn.querySelectorAll('.pv-works .svc')]);
   pageEl.scrollTop = 0;
+  if (kind === 'guide') requestAnimationFrame(() => toGuide(true));
   if (!pageEl.classList.contains('open')) {
     const f = window.DG?.from, zoom = !reduce && f && performance.now() - f.t < 1500;
     if (window.DG) window.DG.from = null;
@@ -1012,6 +1168,17 @@ function openPage(id) {
   document.getElementById('pageClose').focus({preventScroll: true});
   return true;
 }
+function toGuide(now) {
+  const g = pageIn.querySelector('#brand-guide'); if (!g) return;
+  const top = g.getBoundingClientRect().top - pageEl.getBoundingClientRect().top + pageEl.scrollTop - 24;
+  pageEl.scrollTo({top, behavior: now || reduce ? 'auto' : 'smooth'});
+}
+pageIn.addEventListener('click', e => {
+  if (e.target.closest('[data-guide]')) { toGuide(); return; }
+  const sw = e.target.closest('.sw'); if (!sw) return;
+  const hex = sw.dataset.hex, sp = sw.querySelector('span');
+  navigator.clipboard?.writeText(hex).then(() => { sp.textContent = 'Copied'; setTimeout(() => { sp.textContent = hex; }, 1100); }).catch(() => {});
+});
 function closePage() {
   if (!pageEl.classList.contains('open')) return;
   pageIn.querySelector('video')?.pause();
@@ -1022,7 +1189,7 @@ function closePage() {
 }
 function route() {
   const h = location.hash.slice(1);
-  if (/^(svc|work)-/.test(h)) { if (!openPage(h)) closePage(); }
+  if (/^(svc|work|guide)-/.test(h)) { if (!openPage(h)) closePage(); }
   else closePage();
 }
 addEventListener('hashchange', () => { openedHere = true; route(); });
@@ -1034,7 +1201,7 @@ pageEl.addEventListener('click', e => {
   if (a) { e.preventDefault(); closePage(); history.replaceState(null, '', '#contact'); const el = document.getElementById('contact'); lenis ? lenis.scrollTo(el, {offset: -70, immediate: true}) : el.scrollIntoView(); }
 });
 addEventListener('keydown', e => { if (e.key === 'Escape' && pageEl.classList.contains('open')) document.getElementById('pageClose').click(); });
-document.addEventListener('click', e => { const a = e.target.closest('a[href^="#svc-"],a[href^="#work-"]'); if (a) backTo = a.closest('#page') ? backTo : (a.closest('section')?.id || 'home'); }, true);
+document.addEventListener('click', e => { const a = e.target.closest('a[href^="#svc-"],a[href^="#work-"],a[href^="#guide-"]'); if (a) backTo = a.closest('#page') ? backTo : (a.closest('section')?.id || 'home'); }, true);
 route();
 
 /* ---------- titles come in as they reach the eye ---------- */
@@ -1046,7 +1213,7 @@ if (!reduce) { let i = 0, last = null;
     el.style.setProperty('--i', Math.min(i++, 4)); el.classList.add('up'); io.observe(el); }); }
 /* ---------- every soft button and card goes down under the finger; a card shows it, then opens ---------- */
 {
-  const SOFT = '.btn,.chip,.pclose,.svc', HOLD = 170;
+  const SOFT = '.btn,.chip,.pclose,.svc,.sw', HOLD = 170;
   let down = null, since = 0;
   const lift = () => { if (!down) return; const b = down; down = null; setTimeout(() => b.classList.remove('pressed'), Math.max(0, HOLD - (performance.now() - since))); };
   document.addEventListener('pointerdown', e => { const b = !e.button && e.target.closest(SOFT); lift(); if (b) { down = b; since = performance.now(); b.classList.add('pressed'); } });
