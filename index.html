@@ -474,6 +474,9 @@ html.paged{overflow:hidden}
   .bg-aa{font-size:72px}.bg-sc .d{font-size:26px}
 }
 
+.page.lz{transform:none;transition:none}.page.lz .pin{animation:pinin .65s cubic-bezier(.2,.8,.2,1) .05s both}
+.lzov{position:fixed;inset:0;z-index:60;pointer-events:none;background:radial-gradient(120% 120% at 85% 10%,color-mix(in srgb,var(--c2) 55%,var(--c1)),var(--c1) 60%)}
+.cic.lzic{position:fixed;z-index:61;margin:0;pointer-events:none;transform-origin:50% 50%;box-shadow:0 18px 40px #0000004d,inset 0 0 0 1px #ffffff2e}
 /* phones and small tablets: cards two to a row, an odd one out takes the whole row */
 @media(max-width:900px){
   .svcs,.pv-works.svcs{grid-template-columns:1fr 1fr;gap:10px}
@@ -667,9 +670,9 @@ const STEPS = [
   ['Support', 'Updated, hosted, running.']];
 const CATS = [['Websites', C.ember], ['Mobile apps', C.royal], ['Business systems', C.cream]];
 const WORK = [
-  ['tivanka', 'Travel With Tivanka', 'web', ['Website']], ['nestora', 'Nestora', 'web', ['Web store']],
-  ['pgf', 'PGF Coach', 'app', ['Android']], ['lavindry', 'LaVindry', 'app', ['Web app']],
-  ['ranapathi', 'Ranapathi Docs', 'sys', ['Android']], ['certificate', 'Certificate Studio', 'sys', ['Web']], ['formtoprint', 'Form to Print', 'sys', ['Web']],
+  ['tivanka', 'Islora', 'web', ['Website']], ['nestora', 'Casora', 'web', ['Web store']],
+  ['pgf', 'Setplate', 'app', ['Android']], ['lavindry', 'Glossmark', 'app', ['Web app']],
+  ['ranapathi', 'Bayslip', 'sys', ['Android']], ['certificate', 'Laurely', 'sys', ['Web']], ['formtoprint', 'Paperlane', 'sys', ['Web']],
   ['seettu', 'Orbuy', 'concept', ['Mobile app', 'Concept']], ['kadebook', 'Tillwise', 'concept', ['Mobile app', 'Concept']],
   ['clinicslot', 'Queura', 'concept', ['Mobile app', 'Concept']], ['tukride', 'Ryvo', 'concept', ['Mobile app', 'Concept']],
   ['leafestate', 'Hillmere', 'concept', ['Web store', 'Concept']], ['overdue', 'Dueline', 'concept', ['Mobile app', 'Concept']]];
@@ -774,26 +777,25 @@ function tlFrame() {
   if (started) tl.rows.forEach((li, i) => { if (p >= tl.fr[i] - .002) li.classList.add('on'); });
 }
 /* ---------- concepts and brand guides ---------- */
-/* concepts: apps and a web store DEVELOGENZ designed to show what it can build. Names, letters and colours match the launch video; pal is primary, accent, ink, base. */
+/* every product's brand: client products keep their client's colours under a DEVELOGENZ product name; concepts are ours. pal is primary, accent, ink, base. */
 const CONCEPT = {
   seettu: {g: 'O', line: 'Your product. Your turn.', pal: ['#0F7B6C', '#F2B705', '#102030', '#F6F1E7'], fg: '#fff'},
   kadebook: {g: 'T', line: 'Billing and stock for every shop.', pal: ['#FF5C14', '#2438E8', '#111630', '#FFE3D1'], fg: '#fff', dot: '#111630'},
   clinicslot: {g: 'Q', line: 'Book your doctor. Skip the queue.', pal: ['#2438E8', '#6FD3FF', '#0B0B0C', '#EAF0FF'], fg: '#fff'},
   tukride: {g: 'R', line: 'Rides and deliveries near you.', pal: ['#FFC400', '#2E7D32', '#111111', '#FFF6CC'], fg: '#111111', dot: '#111111'},
+  tivanka: {g: 'I', line: 'Sri Lanka, the way guests feel it.', pal: ['#62B9A1', '#C4F3E2', '#0F3B33', '#FFFFFF'], fg: '#fff', dot: '#0F3B33'},
+  nestora: {g: 'C', line: 'Home appliances, delivered.', pal: ['#29345C', '#54BCB3', '#013640', '#FFFFFF'], fg: '#fff'},
+  pgf: {g: 'S', line: 'Every set, planned.', pal: ['#FFDC2E', '#F0B400', '#121212', '#FFFFFF'], fg: '#121212', dot: '#121212'},
+  lavindry: {g: 'G', line: 'Posters and invoices for beauty studios.', pal: ['#DF879E', '#FCC9D6', '#6B1A2A', '#FFFFFF'], fg: '#fff', dot: '#6B1A2A'},
+  ranapathi: {g: 'B', line: 'Invoices and service letters for workshops.', pal: ['#E63A33', '#8F0204', '#000000', '#FFFFFF'], fg: '#fff'},
+  certificate: {g: 'L', line: 'Certificates, ready to print.', pal: ['#AE86DF', '#E2CBF7', '#3A1D63', '#FFFFFF'], fg: '#fff', dot: '#3A1D63'},
+  formtoprint: {g: 'P', line: 'Your details, every document.', pal: ['#BF8B5C', '#E8C49F', '#3B2614', '#F3EDE1'], fg: '#fff', dot: '#3B2614'},
   overdue: {g: 'D', line: 'Know who owes what.', pal: ['#932233', '#F2B8C0', '#1B1B1B', '#F6F1EA'], fg: '#fff', dot: '#F6F1EA'},
   leafestate: {g: 'H', line: 'Single-estate tea, delivered.', pal: ['#1B5E20', '#C8A04A', '#0B0B0C', '#F5EFE0'], fg: '#fff'}};
 const conceptIcon = (k, cls = '') => { const c = CONCEPT[k];
   return `<span class="cic ${cls}" style="--c1:${c.pal[0]};--c2:${c.dot || c.pal[1]};--dot:${c.dot || c.pal[1]};--fg:${c.fg}" aria-hidden="true"><b>${c.g}</b></span>`; };
 /* each project's colours, in the order primary, accent, ink, base. Client colours come from their own logos and apps. */
-const GPAL = {
-  tivanka: [['#62B9A1', 'Primary'], ['#C4F3E2', 'Accent'], ['#0F3B33', 'Ink'], ['#000000', 'Logo']],
-  nestora: [['#29345C', 'Primary'], ['#54BCB3', 'Accent'], ['#013640', 'Ink'], ['#FFFFFF', 'Base']],
-  pgf: [['#FFDC2E', 'Primary'], ['#F0B400', 'Accent'], ['#121212', 'Ink'], ['#FFFFFF', 'Base']],
-  lavindry: [['#DF879E', 'Primary'], ['#FCC9D6', 'Accent'], ['#6B1A2A', 'Ink'], ['#FFFFFF', 'Base']],
-  ranapathi: [['#E63A33', 'Primary'], ['#8F0204', 'Accent'], ['#000000', 'Ink'], ['#FFFFFF', 'Base']],
-  certificate: [['#AE86DF', 'Primary'], ['#E2CBF7', 'Accent'], ['#3A1D63', 'Ink'], ['#FFFFFF', 'Base']],
-  formtoprint: [['#BF8B5C', 'Primary'], ['#E8C49F', 'Accent'], ['#3B2614', 'Ink'], ['#F3EDE1', 'Base']],
-};
+const GPAL = {};
 for (const k in CONCEPT) GPAL[k] = CONCEPT[k].pal.map((h, i) => [h, ['Primary', 'Accent', 'Ink', 'Base'][i]]);
 // text on a colour: dark ink on light colours, white on dark ones
 const onCol = h => { const n = parseInt(h.slice(1), 16), r = n >> 16, g = n >> 8 & 255, b = n & 255; return (r * 299 + g * 587 + b * 114) / 1000 > 160 ? '#101530' : '#ffffff'; };
@@ -805,7 +807,7 @@ function brandGuide(k) {
   const w = WORK.find(x => x[0] === k), n = w[1], pal = GPAL[k], cc = w[2] === 'concept', p = pal[0][0], pf = onCol(p);
   const isApp = /Mobile|Android|app/i.test(w[3].join(' ')) && !/Web store|Website/.test(w[3].join(' '));
   const icon = CONCEPT[k] ? conceptIcon(k, 'bg-ic') : `<img class="bg-ic" src="img/soft/ic-${k}.webp" alt="" width="400" height="400" loading="lazy">`;
-  const sub = cc ? `Logo, colours, type and buttons for the ${esc(n)} concept, in one guide.` : `Logo, colours, type and buttons for ${esc(n)}, in one guide.`;
+  const sub = cc ? `Logo, colours, type and buttons for the ${esc(n)} concept, in one guide.` : `Logo, colours, type and buttons for ${esc(n)}, the product we built for ${esc(CASES[k].client)}.`;
   return `<section class="pv-sec bguide" id="brand-guide" style="--bp:${p};--bpf:${pf};--ba:${pal[1][0]};--bi:${pal[2][0]}">
     <div class="bg-head"><p class="pv-k">Brand guide</p><h2 class="bg-t">${esc(n)}</h2><p class="bg-s">${sub}</p></div>
     <div class="bg-grid">
@@ -813,7 +815,7 @@ function brandGuide(k) {
       <div class="bg-card bg-app"><p class="bg-l">${isApp ? 'App icon' : 'Icon'}</p><div class="bg-sizes">${icon}${icon}${icon}</div><p class="bg-home">${icon}<span>${esc(n)}</span></p></div>
       <div class="bg-card bg-col"><p class="bg-l">Colours</p><div class="bg-sw">${pal.map(([h, r]) => `<button class="sw" type="button" data-hex="${h}" style="--s:${h}" aria-label="${r} ${h}, copy"><i></i><b>${r}</b><span>${h}</span></button>`).join('')}</div><p class="bg-n">Tap a colour to copy it.</p></div>
       <div class="bg-card bg-type"><p class="bg-l">Type</p><div class="bg-tw"><b class="bg-aa">Aa</b><div><p class="bg-fn">SF Pro</p><p class="bg-n">Inter on devices without SF Pro.</p></div></div>
-        <ul class="bg-sc"><li><span>Display, bold</span><b class="d">${esc(n)}</b></li><li><span>Title, semibold</span><b class="t">${esc(CONCEPT[k] ? CONCEPT[k].line : WDESC[k])}</b></li><li><span>Body, regular</span><b class="r">The quick brown fox jumps over the lazy dog.</b></li></ul></div>
+        <ul class="bg-sc"><li><span>Display, bold</span><b class="d">${esc(n)}</b></li><li><span>Title, semibold</span><b class="t">${esc(CONCEPT[k].line)}</b></li><li><span>Body, regular</span><b class="r">The quick brown fox jumps over the lazy dog.</b></li></ul></div>
       <div class="bg-card bg-ui"><p class="bg-l">Buttons and cards</p><div class="bg-btns"><span class="btn bgb" role="presentation">Get started ${NIB}</span><span class="btn ghost bgg" role="presentation">Learn more</span></div>
         <div class="svc bg-mini" style="--tint:color-mix(in srgb,${p} 30%,#fff);--tile:${p};--on:${pf};--arrow:${pal[2][0]};--lift:color-mix(in srgb,${pal[2][0]} 45%,#fff)"><span class="svc__icon" style="color:${pf}">${softIcon(WLOOK[k]).replace(/^<span class="svc__icon">|<\/span>$/g, '')}</span><h3>${esc(n)}</h3><p>${esc(WDESC[k])}</p><span class="svc__go">${NIB}</span></div></div>
     </div></section>`;
@@ -1132,16 +1134,16 @@ function svcPage(id) {
 }
 function workPage(k) {
   const w = WORK.find(x => x[0] === k), cs = CASES[k], i = WORK.indexOf(w), nx = WORK[(i + 1) % WORK.length], cc = !!cs.concept;
-  const vid = CONCEPT[k] ? `<div class="bhero" style="--c1:${CONCEPT[k].pal[0]};--c2:${CONCEPT[k].dot || CONCEPT[k].pal[1]};--fg:${CONCEPT[k].fg}">${conceptIcon(k, 'bh-ic')}<div><b>${esc(w[1])}</b><span>${esc(CONCEPT[k].line)}</span></div></div>`
-    : cs.video ? `<video src="video/${cs.video}.mp4" poster="video/${cs.video}-poster.webp" controls playsinline muted loop preload="none" aria-label="${esc(w[1])} preview"></video>`
-    : `<div class="soon"><img src="img/w-${k}.webp" alt="${esc(w[1])}" width="800" height="800"><span>Video coming soon</span></div>`;
+  const B = CONCEPT[k], hero = `<div class="bhero" style="--c1:${B.pal[0]};--c2:${B.dot || B.pal[1]};--fg:${B.fg}">${conceptIcon(k, 'bh-ic')}<div><b>${esc(w[1])}</b><span>${esc(B.line)}</span></div></div>`;
+  const vid = !cc && cs.video ? `<section class="pv-sec"><p class="pv-k">In use at ${esc(cs.client)}</p><div class="vid"><video src="video/${cs.video}.mp4" poster="video/${cs.video}-poster.webp" controls playsinline muted loop preload="none" aria-label="${esc(w[1])} at ${esc(cs.client)}"></video></div></section>` : '';
   return `<div><p class="pv-tags">${w[3].map(t => `<span${t === 'Concept' ? ' class="is-c"' : ''}>${esc(t)}</span>`).join('')}</p><h1 class="case">${esc(cs.title)}</h1>
     <dl class="pv-facts"><div><dt>${cc ? 'Made for' : 'Client'}</dt><dd>${esc(cs.client)}</dd></div><div><dt>Platform</dt><dd>${esc(cs.platform)}</dd></div>${cc ? '<div><dt>Type</dt><dd>Concept by DEVELOGENZ</dd></div>' : ''}</dl>
     ${cc ? '<p class="pv-cnote">A concept we designed to show what we can build. It is not a client project.</p>' : ''}
     <p class="pv-acts"><button class="btn ghost" type="button" data-guide>View brand guide ${NIB}</button>${cs.live ? `<a class="btn ghost" href="${cs.live[1]}" target="_blank" rel="noopener">Visit ${esc(cs.live[0])} ${NIB}</a>` : ''}</p></div>
-    <div class="vid${CONCEPT[k] ? ' is-hero' : ''}">${vid}</div>
+    <div class="vid is-hero">${hero}</div>
     <section class="pv-sec pv-two"><div><p class="pv-k">${cc ? 'The idea' : 'The problem'}</p><p>${esc(cs.problem)}</p></div><div><p class="pv-k">${cc ? 'What it would do' : 'What we built'}</p><p>${esc(cs.solution)}</p></div></section>
     <section class="pv-sec"><p class="pv-k">Key features</p><ul class="pv-grid${cs.features.length % 3 ? '' : ' g3'}">${cs.features.map(([a, b]) => `<li><b>${esc(a)}</b><p>${esc(b)}</p></li>`).join('')}</ul></section>
+    ${vid}
     <section class="pv-sec"><p class="pv-k">${cc ? 'Made for' : 'Built with'}</p><p class="pv-chips plain">${cs.stack.map(t => `<span>${esc(t)}</span>`).join('')}</p></section>
     ${brandGuide(k)}
     ${cc ? `<section class="pv-cta"><b>Want ${/Web store/.test(w[3][0]) ? 'a web store' : 'an app'} like ${esc(w[1])}?</b><a class="btn" href="#contact" data-close>Get a quote ${NIB}</a></section>` : ''}
@@ -1156,7 +1158,10 @@ function openPage(id) {
   pageEl.scrollTop = 0;
   if (kind === 'guide') requestAnimationFrame(() => toGuide(true));
   if (!pageEl.classList.contains('open')) {
-    const f = window.DG?.from, zoom = !reduce && f && performance.now() - f.t < 1500;
+    const lz = !reduce && window.DG?.logo && performance.now() - window.DG.logo < 1500;
+    if (lz) window.DG.logo = 0;
+    pageEl.classList.toggle('lz', !!lz);
+    const f = window.DG?.from, zoom = !lz && !reduce && f && performance.now() - f.t < 1500;
     if (window.DG) window.DG.from = null;
     pageEl.classList.toggle('zoom', !!zoom);
     if (zoom) { const r = f.r; pageEl.style.clipPath = `inset(${r.top}px ${innerWidth - r.right}px ${innerHeight - r.bottom}px ${r.left}px round 22px)`; }
@@ -1180,10 +1185,31 @@ pageIn.addEventListener('click', e => {
   const hex = sw.dataset.hex, sp = sw.querySelector('span');
   navigator.clipboard?.writeText(hex).then(() => { sp.textContent = 'Copied'; setTimeout(() => { sp.textContent = hex; }, 1100); }).catch(() => {});
 });
+function logoZoom(c) {
+  const ic = c.querySelector('.work__logo.cic'), k = c.getAttribute('href').slice(6), B = CONCEPT[k];
+  if (!ic || !B || !window.DG) return false;
+  const r = ic.getBoundingClientRect(), cx = r.left + r.width / 2, cy = r.top + r.height / 2, W = innerWidth, H = innerHeight;
+  const R = Math.hypot(Math.max(cx, W - cx), Math.max(cy, H - cy)) + 40;
+  const ov = document.createElement('div'); ov.className = 'lzov'; ov.setAttribute('aria-hidden', 'true');
+  ov.style.cssText = `--c1:${B.pal[0]};--c2:${B.dot || B.pal[1]};clip-path:circle(0px at ${cx}px ${cy}px)`;
+  const cl = ic.cloneNode(true); cl.classList.remove('work__logo'); cl.classList.add('lzic');
+  cl.style.left = r.left + 'px'; cl.style.top = r.top + 'px'; cl.style.width = r.width + 'px';
+  document.body.append(ov, cl);
+  const s = Math.min(W, H) * .32 / r.width, end = `translate(${W / 2 - cx}px,${H / 2 - cy}px) rotate(0deg) scale(${s})`, E = 'cubic-bezier(.7,0,.2,1)';
+  cl.animate([{transform: 'rotate(-7deg) scale(.96)'}, {transform: 'rotate(-7deg) scale(1.04)', offset: .18}, {transform: end}], {duration: 760, easing: E, fill: 'forwards'});
+  ov.animate([{clipPath: `circle(0px at ${cx}px ${cy}px)`}, {clipPath: `circle(${R}px at ${cx}px ${cy}px)`}], {duration: 680, delay: 200, easing: E, fill: 'forwards'});
+  setTimeout(() => {
+    c.classList.remove('pressed');
+    window.DG.logo = performance.now(); location.hash = c.getAttribute('href');
+    cl.animate([{transform: end, opacity: 1}, {transform: end.replace(/scale\([^)]*\)/, `scale(${s * 1.35})`), opacity: 0}], {duration: 520, easing: 'cubic-bezier(.4,0,.2,1)', fill: 'forwards'});
+    ov.animate([{opacity: 1}, {opacity: 0}], {duration: 560, delay: 120, easing: 'ease-out', fill: 'forwards'}).finished.then(() => { ov.remove(); cl.remove(); });
+  }, 960);
+  return true;
+}
 function closePage() {
   if (!pageEl.classList.contains('open')) return;
   pageIn.querySelector('video')?.pause();
-  pageEl.classList.remove('zoom'); pageEl.style.clipPath = '';
+  pageEl.classList.remove('zoom', 'lz'); pageEl.style.clipPath = '';
   pageEl.classList.remove('open'); pageEl.setAttribute('aria-hidden', 'true');
   document.documentElement.classList.remove('paged'); lenis?.start(); if (window.DG) window.DG.paused = false;
   setTimeout(() => { if (!pageEl.classList.contains('open')) { pageEl.hidden = true; pageIn.innerHTML = ''; } }, 700);
@@ -1225,6 +1251,7 @@ if (!reduce) { let i = 0, last = null;
     if (!c || reduce || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
     e.preventDefault(); c.classList.add('pressed');
     try { navigator.vibrate?.(10); } catch (err) {}
+    if (c.classList.contains('work') && logoZoom(c)) return;
     setTimeout(() => {
       c.classList.remove('pressed');
       // its page grows out of the card that was tapped
