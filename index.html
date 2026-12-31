@@ -404,11 +404,11 @@ html.paged{overflow:hidden}
 .h-apps .svc-hero__shape{width:min(22%,220px);right:36px}
 
 /* ===== Our work: concept icons, the concept badge and every project's brand guide ===== */
-.cic{display:block;container-type:inline-size;aspect-ratio:1;border-radius:23%;overflow:hidden;color:var(--fg);
-  background:linear-gradient(135deg,var(--c1) 30%,color-mix(in srgb,var(--c1) 45%,var(--c2)))}
-.cic:not(.work__logo){position:relative}
-.cic::after{content:'';position:absolute;left:62%;top:12%;width:24%;height:24%;border-radius:50%;background:var(--dot)}
-.cic b{position:absolute;left:20%;top:50%;transform:translateY(-52%);font:800 62cqw/1 var(--sf);letter-spacing:-.02em}
+.cic{display:grid;place-items:center;aspect-ratio:1;border-radius:23%;overflow:hidden;color:var(--fg);
+  background:linear-gradient(180deg,color-mix(in srgb,var(--c1) 86%,#fff) 0%,var(--c1) 46%,color-mix(in srgb,var(--c1) 92%,#000) 100%);box-shadow:inset 0 1px 0 #ffffff40}
+.cic:not(.work__logo):not(.lzic){position:relative}
+.cic svg,.mk{width:64%;height:64%;fill:none;stroke:currentColor;stroke-width:3.1;stroke-linecap:round;stroke-linejoin:round}
+:is(.cic,.mk) .a{stroke:var(--acc)}:is(.cic,.mk) .af{fill:var(--acc);stroke:none}:is(.cic,.mk) .f{fill:currentColor;stroke:none}
 .cbadge{position:absolute;z-index:1;top:calc(1.5*var(--u));right:calc(1.5*var(--u));font:600 12.5px/1 var(--sf);letter-spacing:-.01em;color:var(--ink);
   background:#fffdf8d9;border-radius:99px;padding:6px 11px;box-shadow:-2px -2px 5px #ffffffb3,2px 3px 7px color-mix(in srgb,var(--lift) 55%,transparent)}
 .pv-tags span.is-c{color:var(--royal);border-color:color-mix(in srgb,var(--royal) 40%,#fff)}
@@ -477,6 +477,31 @@ html.paged{overflow:hidden}
 .page.lz{transform:none;transition:none}.page.lz .pin{animation:pinin .65s cubic-bezier(.2,.8,.2,1) .05s both}
 .lzov{position:fixed;inset:0;z-index:60;pointer-events:none;background:radial-gradient(120% 120% at 85% 10%,color-mix(in srgb,var(--c2) 55%,var(--c1)),var(--c1) 60%)}
 .cic.lzic{position:fixed;z-index:61;margin:0;pointer-events:none;transform-origin:50% 50%;box-shadow:0 18px 40px #0000004d,inset 0 0 0 1px #ffffff2e}
+.lock{display:inline-flex;align-items:center;gap:10px}.lock .mk{width:40px;height:40px}.lock b{font:700 24px/1 var(--sf);letter-spacing:-.035em}
+.bg-on>span{aspect-ratio:auto;min-height:130px}
+.bg-rules{display:flex;align-items:center;gap:16px;margin-top:14px}.bg-rules .bg-n{margin:0!important}
+.bg-rules .grid{flex:none;display:grid;place-items:center;width:84px;height:84px;border-radius:14px;background-color:#fff;
+  background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:10.5px 10.5px;box-shadow:inset 0 0 0 1px var(--line)}
+.bg-rules .mk{width:72%;height:72%}
+.bg-use{grid-column:1/-1}
+.phones{display:flex;gap:18px;flex-wrap:wrap}
+.ph{width:200px;height:400px;border-radius:30px;padding:16px 14px;box-shadow:0 0 0 6px #101530,0 18px 40px #10153033;position:relative;overflow:hidden;margin:6px}
+.ph.splash{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px}
+.ph.splash .mk{width:84px;height:84px}.ph.splash b{font:700 22px/1 var(--sf);letter-spacing:-.035em}.ph.splash small{position:absolute;bottom:22px;font:500 11px/1 var(--sf);opacity:.75}
+.ph.home{background:#fff;display:flex;flex-direction:column;gap:10px;padding-top:22px}
+.ph-bar{display:flex;align-items:center;gap:8px}.ph-ic{width:30px;border-radius:9px}.ph-bar b{font:700 16px/1 var(--sf);letter-spacing:-.03em;color:var(--i)}
+.ph-h{margin:6px 0 4px!important;font:650 19px/1.15 var(--sf);letter-spacing:-.03em;color:var(--i)}
+.ph-row{display:flex;align-items:center;gap:10px;padding:10px;border-radius:14px;background:color-mix(in srgb,var(--a) 22%,#fff)}
+.ph-row i{flex:none;width:30px;height:30px;border-radius:9px;background:var(--p)}
+.ph-row span{flex:1;display:grid;gap:5px}.ph-row b{display:block;height:7px;width:80%;border-radius:4px;background:color-mix(in srgb,var(--i) 70%,#fff)}.ph-row em{display:block;height:6px;width:55%;border-radius:4px;background:color-mix(in srgb,var(--i) 25%,#fff)}
+.ph-btn{margin-top:auto;display:grid;place-items:center;height:40px;border-radius:99px;background:var(--p);color:var(--pf);font:600 14px/1 var(--sf)}
+@media(max-width:900px){.ph{width:calc(50% - 22px);height:auto;aspect-ratio:1/2;min-width:140px}.phones{gap:8px}}
+.ph.detail{background:#fff;display:flex;flex-direction:column;gap:12px;padding:0 0 14px}.ph.detail>*:not(.ph-top){margin:0 14px}
+.ph-top{display:flex;flex-direction:column;align-items:flex-start;gap:8px;padding:30px 16px 18px;background:var(--p)}.ph-top .mk{width:34px;height:34px}.ph-top b{font:650 17px/1.1 var(--sf);letter-spacing:-.025em}
+.ph-line{display:flex;justify-content:space-between;align-items:center;padding-bottom:10px;border-bottom:1px solid #eceef4}
+.ph-line b{display:block;height:7px;width:46%;border-radius:4px;background:color-mix(in srgb,var(--i) 55%,#fff)}.ph-line em{display:block;height:7px;width:22%;border-radius:4px;background:color-mix(in srgb,var(--i) 30%,#fff)}
+.ph-line.tot{border:0}.ph-line.tot b{background:var(--i);height:9px;width:30%}.ph-line.tot em{background:var(--p);height:9px;width:30%}
+@media(max-width:900px){.ph.detail{display:none}}
 /* phones and small tablets: cards two to a row, an odd one out takes the whole row */
 @media(max-width:900px){
   .svcs,.pv-works.svcs{grid-template-columns:1fr 1fr;gap:10px}
@@ -782,18 +807,34 @@ const CONCEPT = {
   seettu: {g: 'O', line: 'Your product. Your turn.', pal: ['#0F7B6C', '#F2B705', '#102030', '#F6F1E7'], fg: '#fff'},
   kadebook: {g: 'T', line: 'Billing and stock for every shop.', pal: ['#FF5C14', '#2438E8', '#111630', '#FFE3D1'], fg: '#fff', dot: '#111630'},
   clinicslot: {g: 'Q', line: 'Book your doctor. Skip the queue.', pal: ['#2438E8', '#6FD3FF', '#0B0B0C', '#EAF0FF'], fg: '#fff'},
-  tukride: {g: 'R', line: 'Rides and deliveries near you.', pal: ['#FFC400', '#2E7D32', '#111111', '#FFF6CC'], fg: '#111111', dot: '#111111'},
-  tivanka: {g: 'I', line: 'Sri Lanka, the way guests feel it.', pal: ['#62B9A1', '#C4F3E2', '#0F3B33', '#FFFFFF'], fg: '#fff', dot: '#0F3B33'},
+  tukride: {g: 'R', line: 'Rides and deliveries near you.', pal: ['#FFC400', '#2E7D32', '#111111', '#FFF6CC'], fg: '#111111', dot: '#111111', acc: '#2E7D32'},
+  tivanka: {g: 'I', line: 'Sri Lanka, the way guests feel it.', pal: ['#62B9A1', '#C4F3E2', '#0F3B33', '#FFFFFF'], fg: '#fff', dot: '#0F3B33', acc: '#FFE7A3'},
   nestora: {g: 'C', line: 'Home appliances, delivered.', pal: ['#29345C', '#54BCB3', '#013640', '#FFFFFF'], fg: '#fff'},
-  pgf: {g: 'S', line: 'Every set, planned.', pal: ['#FFDC2E', '#F0B400', '#121212', '#FFFFFF'], fg: '#121212', dot: '#121212'},
+  pgf: {g: 'S', line: 'Every set, planned.', pal: ['#FFDC2E', '#F0B400', '#121212', '#FFFFFF'], fg: '#121212', dot: '#121212', acc: '#121212'},
   lavindry: {g: 'G', line: 'Posters and invoices for beauty studios.', pal: ['#DF879E', '#FCC9D6', '#6B1A2A', '#FFFFFF'], fg: '#fff', dot: '#6B1A2A'},
-  ranapathi: {g: 'B', line: 'Invoices and service letters for workshops.', pal: ['#E63A33', '#8F0204', '#000000', '#FFFFFF'], fg: '#fff'},
+  ranapathi: {g: 'B', line: 'Invoices and service letters for workshops.', pal: ['#E63A33', '#8F0204', '#000000', '#FFFFFF'], fg: '#fff', acc: '#FFD3CF'},
   certificate: {g: 'L', line: 'Certificates, ready to print.', pal: ['#AE86DF', '#E2CBF7', '#3A1D63', '#FFFFFF'], fg: '#fff', dot: '#3A1D63'},
   formtoprint: {g: 'P', line: 'Your details, every document.', pal: ['#BF8B5C', '#E8C49F', '#3B2614', '#F3EDE1'], fg: '#fff', dot: '#3B2614'},
   overdue: {g: 'D', line: 'Know who owes what.', pal: ['#932233', '#F2B8C0', '#1B1B1B', '#F6F1EA'], fg: '#fff', dot: '#F6F1EA'},
   leafestate: {g: 'H', line: 'Single-estate tea, delivered.', pal: ['#1B5E20', '#C8A04A', '#0B0B0C', '#F5EFE0'], fg: '#fff'}};
+/* each product's logo mark, drawn on a 48 grid: white strokes for the form, the accent colour for one detail */
+const MARK = {
+  tivanka: '<circle class="af" cx="24" cy="18.5" r="6.5"/><path d="M8 30.5c4 0 4-3 8-3s4 3 8 3 4-3 8-3 4 3 8 3"/><path d="M13 37.5c2.75 0 2.75-2.2 5.5-2.2s2.75 2.2 5.5 2.2 2.75-2.2 5.5-2.2 2.75 2.2 5.5 2.2"/>',
+  nestora: '<path d="M9.5 22.5 24 11l14.5 11.5"/><path d="M14 19.5V35.5a2.5 2.5 0 0 0 2.5 2.5h15a2.5 2.5 0 0 0 2.5-2.5V19.5"/><path class="a" d="M20.5 38v-7a3.5 3.5 0 0 1 7 0v7"/>',
+  pgf: '<path d="M5.5 24h8M34.5 24h8"/><rect x="13.5" y="11" width="6" height="26" rx="2.5"/><rect x="28.5" y="11" width="6" height="26" rx="2.5"/><path class="a" d="M19.5 24h9"/>',
+  lavindry: '<rect x="19" y="6.5" width="10" height="10" rx="2.5"/><path d="M16.5 16.5h15"/><path d="M14 22.5a6 6 0 0 1 6-6h8a6 6 0 0 1 6 6V35a4.5 4.5 0 0 1-4.5 4.5h-11A4.5 4.5 0 0 1 14 35z"/><path class="a" d="M19.5 23.5v8"/>',
+  ranapathi: '<path d="M13.5 8.5h21V39l-3.5-2.3-3.5 2.3-3.5-2.3-3.5 2.3-3.5-2.3-3.5 2.3z"/><path d="M19 16.5h10M19 22.5h10"/><path class="a" d="M19 29.5h5.5"/>',
+  certificate: '<circle cx="24" cy="18.5" r="10"/><circle class="af" cx="24" cy="18.5" r="4.2"/><path d="M18 27 15.5 40.5l8.5-4.2 8.5 4.2L30 27"/>',
+  formtoprint: '<path d="M7.5 23 40 9.5 31.5 38.5l-8.5-10z"/><path class="a" d="M23 28.5 40 9.5"/><path d="M23 28.5V37l4.5-5"/>',
+  seettu: '<circle cx="24" cy="24" r="12.5"/><circle class="af" cx="24" cy="11.5" r="4.2"/><circle class="f" cx="36.5" cy="24" r="3.2"/><circle class="f" cx="24" cy="36.5" r="3.2"/><circle class="f" cx="11.5" cy="24" r="3.2"/>',
+  kadebook: '<path d="M11.5 18.5h25l-2 19.5h-21z"/><path d="M18.5 18.5v-3a5.5 5.5 0 0 1 11 0v3"/><path class="a" d="M19.5 32v-3.5M24 32v-7M28.5 32v-5"/>',
+  clinicslot: '<path d="M9.5 14.5h29v6.5a3.8 3.8 0 0 0 0 7.5v6.5h-29V28.5a3.8 3.8 0 0 0 0-7.5z"/><path class="a" d="M24 19.5v10M19 24.5h10"/>',
+  tukride: '<path d="M24 39s-10.5-9.6-10.5-17.5a10.5 10.5 0 0 1 21 0C34.5 29.4 24 39 24 39z"/><circle class="af" cx="24" cy="21.5" r="4"/>',
+  leafestate: '<path d="M5.5 37 17.5 23l7 8 5-5 13 11"/><path class="af" d="M33 7.5c-7 .8-11 5.5-9.5 12.5 7-.8 11-5.5 9.5-12.5z"/>',
+  overdue: '<path d="M37 20.5A13.5 13.5 0 1 0 37.5 27"/><path d="M37.5 12.5v8h-8"/><path class="a" d="M18 24.5l4.2 4.2 8-8"/>'};
 const conceptIcon = (k, cls = '') => { const c = CONCEPT[k];
-  return `<span class="cic ${cls}" style="--c1:${c.pal[0]};--c2:${c.dot || c.pal[1]};--dot:${c.dot || c.pal[1]};--fg:${c.fg}" aria-hidden="true"><b>${c.g}</b></span>`; };
+  return `<span class="cic ${cls}" style="--c1:${c.pal[0]};--acc:${c.acc || c.dot || c.pal[1]};--fg:${c.fg}" aria-hidden="true"><svg viewBox="0 0 48 48">${MARK[k]}</svg></span>`; };
+const markOnly = (k, col) => `<svg class="mk" viewBox="0 0 48 48" style="color:${col};--acc:${CONCEPT[k].acc || CONCEPT[k].dot || CONCEPT[k].pal[1]}" aria-hidden="true">${MARK[k]}</svg>`;
 /* each project's colours, in the order primary, accent, ink, base. Client colours come from their own logos and apps. */
 const GPAL = {};
 for (const k in CONCEPT) GPAL[k] = CONCEPT[k].pal.map((h, i) => [h, ['Primary', 'Accent', 'Ink', 'Base'][i]]);
@@ -811,9 +852,17 @@ function brandGuide(k) {
   return `<section class="pv-sec bguide" id="brand-guide" style="--bp:${p};--bpf:${pf};--ba:${pal[1][0]};--bi:${pal[2][0]}">
     <div class="bg-head"><p class="pv-k">Brand guide</p><h2 class="bg-t">${esc(n)}</h2><p class="bg-s">${sub}</p></div>
     <div class="bg-grid">
-      <div class="bg-card bg-logo"><p class="bg-l">Logo</p><div class="bg-on"><span class="lite">${markTile(k)}</span><span class="dark">${markTile(k)}</span></div><p class="bg-n">Keep clear space around the mark, at least a quarter of its width.</p></div>
+      <div class="bg-card bg-logo"><p class="bg-l">Logo</p><div class="bg-on"><span class="lite"><span class="lock">${markOnly(k, p === '#FFFFFF' ? pal[2][0] : (onCol(p) === '#ffffff' ? p : pal[2][0]))}<b style="color:${pal[2][0]}">${esc(n)}</b></span></span><span class="dark"><span class="lock">${markOnly(k, '#fff')}<b style="color:#fff">${esc(n)}</b></span></span></div>
+        <div class="bg-rules"><span class="grid">${markOnly(k, pal[2][0])}</span><p class="bg-n">The mark sits on a 48 point grid with round ends. Keep clear space of a quarter of its width around it, and never show it smaller than 24 px.</p></div></div>
       <div class="bg-card bg-app"><p class="bg-l">${isApp ? 'App icon' : 'Icon'}</p><div class="bg-sizes">${icon}${icon}${icon}</div><p class="bg-home">${icon}<span>${esc(n)}</span></p></div>
       <div class="bg-card bg-col"><p class="bg-l">Colours</p><div class="bg-sw">${pal.map(([h, r]) => `<button class="sw" type="button" data-hex="${h}" style="--s:${h}" aria-label="${r} ${h}, copy"><i></i><b>${r}</b><span>${h}</span></button>`).join('')}</div><p class="bg-n">Tap a colour to copy it.</p></div>
+      <div class="bg-card bg-use"><p class="bg-l">In the app</p><div class="phones">
+        <div class="ph splash" style="background:${p};color:${CONCEPT[k].fg}">${markOnly(k, CONCEPT[k].fg)}<b>${esc(n)}</b><small>by DEVELOGENZ</small></div>
+        <div class="ph home" style="--p:${p};--pf:${pf};--a:${pal[1][0]};--i:${pal[2][0]}"><div class="ph-bar">${conceptIcon(k, 'ph-ic')}<b>${esc(n)}</b></div><p class="ph-h">${esc(CONCEPT[k].line)}</p>
+          <div class="ph-row"><i></i><span><b></b><em></em></span></div><div class="ph-row"><i></i><span><b></b><em></em></span></div><div class="ph-row"><i></i><span><b></b><em></em></span></div><span class="ph-btn">Get started</span></div>
+        <div class="ph detail" style="--p:${p};--pf:${pf};--a:${pal[1][0]};--i:${pal[2][0]}"><div class="ph-top" style="color:${pf}">${markOnly(k, pf)}<b>${esc(WDESC[k])}</b></div>
+          <div class="ph-line"><b></b><em></em></div><div class="ph-line"><b></b><em></em></div><div class="ph-line"><b></b><em></em></div><div class="ph-line tot"><b></b><em></em></div><span class="ph-btn">Share</span></div>
+      </div><p class="bg-n">Splash screen, first screen and a detail screen, drawn from this guide.</p></div>
       <div class="bg-card bg-type"><p class="bg-l">Type</p><div class="bg-tw"><b class="bg-aa">Aa</b><div><p class="bg-fn">SF Pro</p><p class="bg-n">Inter on devices without SF Pro.</p></div></div>
         <ul class="bg-sc"><li><span>Display, bold</span><b class="d">${esc(n)}</b></li><li><span>Title, semibold</span><b class="t">${esc(CONCEPT[k].line)}</b></li><li><span>Body, regular</span><b class="r">The quick brown fox jumps over the lazy dog.</b></li></ul></div>
       <div class="bg-card bg-ui"><p class="bg-l">Buttons and cards</p><div class="bg-btns"><span class="btn bgb" role="presentation">Get started ${NIB}</span><span class="btn ghost bgg" role="presentation">Learn more</span></div>
